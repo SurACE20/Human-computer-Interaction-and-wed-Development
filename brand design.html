@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMINOVA STUDIOS - Premium Brand Experience Showcase</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f5f5 0%, #e8f4f8 50%, #f0e6ff 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow-y: hidden;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Video-style fullscreen behavior */
+    .video-player {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated background orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+    }
+
+    .orb-1 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, #ff6b9d, transparent);
+      top: -100px;
+      left: -100px;
+      animation: floatOrb1 15s ease-in-out infinite;
+    }
+
+    .orb-2 {
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, #ffa502, transparent);
+      bottom: -50px;
+      right: -50px;
+      animation: floatOrb2 18s ease-in-out infinite;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, #4facfe, transparent);
+      top: 50%;
+      right: 10%;
+      animation: floatOrb3 12s ease-in-out infinite;
+    }
+
+    @keyframes floatOrb1 {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(50px, -50px); }
+    }
+
+    @keyframes floatOrb2 {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-40px, 40px); }
+    }
+
+    @keyframes floatOrb3 {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(30px, 30px); }
+    }
+
+    /* Grid overlay */
+    .grid-overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(0deg, rgba(79, 172, 254, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79, 172, 254, 0.08) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: 1;
+    }
+
+    /* Particle field */
+    .particle-field {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 2;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+    }
+
+    /* Main content */
+    .content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    /* Hero section - Scene 1 (0-10s) */
+    .hero-section {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      animation: sceneDisplay 10s ease-out forwards;
+    }
+
+    /* Services Section - Scene 2 (10-20s) */
+    .services-section {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      animation: sceneDisplay 10s ease-out forwards 10s;
+      flex-direction: column;
+      padding: 60px 20px;
+    }
+
+    /* Portfolio Section - Scene 3 (20-30s) */
+    .portfolio-section {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      animation: sceneDisplay 10s ease-out forwards 20s;
+      flex-direction: column;
+      padding: 60px 20px;
+    }
+
+    /* Why Choose Section - Scene 4 (30-40s) */
+    .why-choose-section {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      animation: sceneDisplay 10s ease-out forwards 30s;
+      flex-direction: column;
+      padding: 60px 20px;
+    }
+
+    @keyframes sceneDisplay {
+      0% { opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .scene-content {
+      max-width: 900px;
+      width: 100%;
+      animation: fadeInScene 1s ease-out forwards;
+    }
+
+    @keyframes fadeInScene {
+      0% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .gallery-item {
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(79, 172, 254, 0.3);
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      animation: popIn 0.6s ease-out forwards;
+      opacity: 0;
+    }
+
+    .gallery-item:nth-child(1) { animation-delay: 0.2s; }
+    .gallery-item:nth-child(2) { animation-delay: 0.4s; }
+    .gallery-item:nth-child(3) { animation-delay: 0.6s; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(255, 107, 157, 0.2);
+      border-color: rgba(255, 107, 157, 0.5);
+    }
+
+    .gallery-item-title {
+      font-size: clamp(14px, 2.5vw, 16px);
+      font-weight: 700;
+      color: #ff6b9d;
+      margin-bottom: 10px;
+    }
+
+    .gallery-item-text {
+      font-size: 12px;
+      color: #777;
+      line-height: 1.6;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: clamp(12px, 2vw, 16px) clamp(30px, 5vw, 50px);
+      background: linear-gradient(135deg, #ff6b9d, #ff9999);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: clamp(12px, 2vw, 14px);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 20px rgba(255, 107, 157, 0.3);
+      opacity: 0;
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+
+    .section:nth-child(2) .cta-button { animation-delay: 1.4s; }
+    .section:nth-child(4) .cta-button { animation-delay: 1.4s; }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255, 107, 157, 0.5);
+    }
+
+    .footer-section {
+      padding: 40px 20px;
+      text-align: center;
+      color: #777;
+      font-size: 12px;
+      opacity: 0;
+      animation: fadeIn 0.8s ease-out forwards;
+      animation-delay: 1.6s;
+    }
+
+    /* Tagline intro */
+    .tagline {
+      font-size: clamp(11px, 2vw, 14px);
+      letter-spacing: 4px;
+      color: #ff6b9d;
+      opacity: 0;
+      margin-bottom: 30px;
+      text-transform: uppercase;
+      font-weight: 600;
+      animation: slideInTagline 0.8s ease-out forwards;
+      animation-delay: 0.5s;
+    }
+
+    @keyframes slideInTagline {
+      0% { opacity: 0; transform: translateY(-20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Main title */
+    .title {
+      font-size: clamp(36px, 12vw, 90px);
+      font-weight: 800;
+      letter-spacing: clamp(2px, 2vw, 8px);
+      margin-bottom: 20px;
+      line-height: 1;
+      color: #ff9999;
+      text-shadow: 0 0 20px rgba(255, 153, 153, 0.3), 0 0 40px rgba(255, 153, 153, 0.15);
+      filter: drop-shadow(0 0 10px rgba(255, 153, 153, 0.2));
+    }
+
+    .title-word {
+      display: block;
+      opacity: 0;
+      animation: slideInTitle 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .title-word:nth-child(1) { animation-delay: 1.5s; }
+    .title-word:nth-child(2) { animation-delay: 2.1s; }
+
+    @keyframes slideInTitle {
+      0% {
+        opacity: 0;
+        transform: translateY(60px) scaleY(0.8);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+      }
+    }
+
+    /* Divider line */
+    .divider {
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #4facfe, transparent);
+      margin: 30px auto;
+      opacity: 0;
+      animation: slideInDivider 0.8s ease-out forwards;
+      animation-delay: 3.0s;
+    }
+
+    @keyframes slideInDivider {
+      0% { opacity: 0; transform: scaleX(0); }
+      100% { opacity: 1; transform: scaleX(1); }
+    }
+
+    /* Main content description */
+    .description {
+      font-size: clamp(14px, 3vw, 18px);
+      font-weight: 300;
+      line-height: 1.8;
+      color: #555;
+      opacity: 0;
+      animation: fadeIn 0.8s ease-out forwards;
+      animation-delay: 3.6s;
+      margin-bottom: 40px;
+    }
+
+    .highlight {
+      color: #ff6b9d;
+      font-weight: 600;
+    }
+
+    /* Feature blocks */
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 50px;
+      flex-wrap: wrap;
+    }
+
+    .feature-block {
+      padding: clamp(15px, 3vw, 25px);
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(79, 172, 254, 0.4);
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      width: clamp(150px, 90vw, 200px);
+      max-width: 200px;
+      opacity: 0;
+      animation: slideInFeature 0.8s ease-out forwards;
+    }
+
+    .feature-block:nth-child(1) { animation-delay: 5.2s; }
+    .feature-block:nth-child(2) { animation-delay: 6.0s; }
+    .feature-block:nth-child(3) { animation-delay: 6.8s; }
+
+    @keyframes slideInFeature {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .feature-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .feature-title {
+      font-size: clamp(11px, 2vw, 14px);
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #ff6b9d;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .feature-text {
+      font-size: 12px;
+      color: #777;
+      line-height: 1.6;
+    }
+
+    /* Animated bottom line */
+    .bottom-line {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 15px;
+      opacity: 0;
+      animation: fadeIn 0.8s ease-out forwards;
+      animation-delay: 8.4s;
+    }
+
+    .line-dot {
+      width: 8px;
+      height: 8px;
+      background: #ff6b9d;
+      border-radius: 50%;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .line-dot:nth-child(2) { animation-delay: 0.3s; }
+    .line-dot:nth-child(3) { animation-delay: 0.6s; }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.3); opacity: 1; }
+    }
+
+    /* Final message */
+    .final-message {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(11px, 2vw, 14px);
+      color: #4facfe;
+      opacity: 0;
+      letter-spacing: 3px;
+      animation: fadeIn 0.8s ease-out forwards;
+      animation-delay: 9.2s;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    /* Control buttons */
+    .control-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff6b9d, #4facfe);
+      border: 2px solid #ff6b9d;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255, 107, 157, 0.4);
+      transition: all 0.3s ease;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .control-btn:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 40px rgba(255, 107, 157, 0.7);
+    }
+
+    .control-btn:active {
+      transform: scale(0.9);
+    }
+
+    .audio-control {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255, 107, 157, 0.15);
+      border: 2px solid #ff6b9d;
+      color: #ff6b9d;
+      font-size: 24px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .audio-control:hover {
+      background: rgba(255, 107, 157, 0.3);
+      box-shadow: 0 0 20px rgba(255, 107, 157, 0.4);
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes slideInScene {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Video-style timeline indicator */
+    .timeline-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #ff6b9d, #4facfe);
+      animation: progressBar 40s linear infinite;
+      z-index: 1000;
+    }
+
+    @keyframes progressBar {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .scene-content {
+        padding: 30px 15px;
+      }
+
+      .hero-section {
+        padding: 20px;
+      }
+
+      .features {
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+      }
+
+      .feature-block {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 20px;
+      }
+
+      .gallery-item {
+        padding: 20px;
+      }
+
+      .control-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+        bottom: 20px;
+        right: 20px;
+      }
+
+      .audio-control {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+        bottom: 20px;
+        left: 20px;
+      }
+
+      .bottom-line {
+        bottom: 100px;
+      }
+
+      .final-message {
+        bottom: 40px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .feature-block {
+        padding: 12px 15px;
+      }
+
+      .feature-icon {
+        font-size: 24px;
+      }
+
+      .feature-title {
+        font-size: 11px;
+      }
+
+      .feature-text {
+        font-size: 11px;
+      }
+
+      .gallery-item-title {
+        font-size: 13px;
+      }
+
+      .gallery-item-text {
+        font-size: 11px;
+      }
+
+      .control-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+      }
+
+      .audio-control {
+        width: 45px;
+        height: 45px;
+      }
+    }
+
+    /* End scene - Credits Roll (40-50s) */
+    .end-scene {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(79, 172, 254, 0.1));
+      flex-direction: column;
+      padding: 60px 20px;
+      animation: sceneDisplay 10s ease-out forwards 40s;
+    }
+
+    .end-content {
+      text-align: center;
+      max-width: 600px;
+      animation: slideInScene 1.2s ease-out forwards;
+    }
+
+    .end-title {
+      font-size: clamp(32px, 10vw, 64px);
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #ff6b9d;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: slideInTitle 1s ease-out forwards 0.5s;
+    }
+
+    .end-divider {
+      width: clamp(60px, 20vw, 150px);
+      height: 3px;
+      background: linear-gradient(90deg, #ff6b9d, #4facfe);
+      margin: 20px auto;
+      opacity: 0;
+      animation: slideInDivider 0.8s ease-out forwards 1.2s;
+    }
+
+    .end-tagline {
+      font-size: clamp(14px, 3vw, 20px);
+      color: #666;
+      line-height: 1.8;
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: fadeIn 0.8s ease-out forwards 1.8s;
+    }
+
+    .end-cta {
+      display: inline-block;
+      padding: clamp(14px, 2vw, 18px) clamp(40px, 6vw, 60px);
+      background: linear-gradient(135deg, #ff6b9d, #ff9999);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: clamp(13px, 2vw, 16px);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+      opacity: 0;
+      animation: slideInFeature 0.8s ease-out forwards 2.4s;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .end-cta:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 35px rgba(255, 107, 157, 0.6);
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 40px;
+      opacity: 0;
+      animation: fadeIn 0.8s ease-out forwards 3.0s;
+    }
+
+    .social-icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: rgba(255, 107, 157, 0.15);
+      border: 2px solid #ff6b9d;
+      color: #ff6b9d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      background: #ff6b9d;
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .end-footer {
+      margin-top: 50px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(79, 172, 254, 0.2);
+      font-size: clamp(11px, 1.5vw, 13px);
+      color: #999;
+      opacity: 0;
+      animation: fadeIn 0.8s ease-out forwards 3.6s;
+    }
+
+    .copyright {
+      margin-bottom: 8px;
+    }
+
+    .credit {
+      font-size: clamp(10px, 1.2vw, 12px);
+      color: #aaa;
+      margin-top: 8px;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container">
+   <div class="orb orb-1"></div>
+   <div class="orb orb-2"></div>
+   <div class="orb orb-3"></div>
+   <div class="grid-overlay"></div>
+   <div class="particle-field" id="particleField"></div>
+   <div class="content">
+    <!-- Scene 1: Hero Section (0-10s) -->
+    <div class="hero-section">
+     <div class="scene-content hero-content">
+      <div class="tagline">
+       Premium Design Experience
+      </div>
+      <div class="title"><span class="title-word">LUMINOVA</span> <span class="title-word">STUDIOS</span>
+      </div>
+      <div class="divider"></div>
+      <div class="description">
+       Transform your vision with <span class="highlight">innovative design</span> and <span class="highlight">digital excellence</span>. Experience the future of creativity.
+      </div>
+      <div class="features">
+       <div class="feature-block">
+        <div class="feature-icon">
+         ✨
+        </div>
+        <div class="feature-title">
+         Creative Excellence
+        </div>
+        <div class="feature-text">
+         Cutting-edge design solutions
+        </div>
+       </div>
+       <div class="feature-block">
+        <div class="feature-icon">
+         🎯
+        </div>
+        <div class="feature-title">
+         Digital Mastery
+        </div>
+        <div class="feature-text">
+         Precision and performance combined
+        </div>
+       </div>
+       <div class="feature-block">
+        <div class="feature-icon">
+         💡
+        </div>
+        <div class="feature-title">
+         Future Forward
+        </div>
+        <div class="feature-text">
+         Next generation brand experience
+        </div>
+       </div>
+      </div>
+      <div class="bottom-line">
+       <div class="line-dot"></div>
+       <div class="line-dot"></div>
+       <div class="line-dot"></div>
+      </div>
+      <div class="final-message">
+       ✨ Your Future Starts Here ✨
+      </div>
+     </div>
+    </div><!-- Scene 2: Services Section (10-20s) -->
+    <div class="services-section">
+     <div class="scene-content">
+      <div class="section-title" style="animation: slideInScene 1s ease-out forwards;">
+       Our Services
+      </div>
+      <div class="section-content" style="animation: slideInScene 1s ease-out forwards 0.3s; opacity: 0;">
+       We offer comprehensive design and digital solutions tailored to elevate your brand presence.
+      </div>
+      <div class="gallery-grid" style="animation: slideInScene 1s ease-out forwards 0.6s; opacity: 0;">
+       <div class="gallery-item">
+        <div class="gallery-item-title">
+         Brand Identity
+        </div>
+        <div class="gallery-item-text">
+         Create memorable brand experiences through strategic design
+        </div>
+       </div>
+       <div class="gallery-item">
+        <div class="gallery-item-title">
+         Web Design
+        </div>
+        <div class="gallery-item-text">
+         Stunning responsive websites that convert and engage
+        </div>
+       </div>
+       <div class="gallery-item">
+        <div class="gallery-item-title">
+         Digital Strategy
+        </div>
+        <div class="gallery-item-text">
+         Data-driven approaches to maximize your digital potential
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Scene 3: Portfolio Section (20-30s) -->
+    <div class="portfolio-section">
+     <div class="scene-content">
+      <div class="section-title" style="animation: slideInScene 1s ease-out forwards;">
+       Featured Works
+      </div>
+      <div class="section-content" style="animation: slideInScene 1s ease-out forwards 0.3s; opacity: 0;">
+       Explore our latest projects showcasing innovation and creativity across diverse industries.
+      </div>
+      <div class="gallery-grid" style="animation: slideInScene 1s ease-out forwards 0.6s; opacity: 0;">
+       <div class="gallery-item">
+        <div class="gallery-item-title">
+         Tech Startup
+        </div>
+        <div class="gallery-item-text">
+         Complete brand transformation and digital ecosystem
+        </div>
+       </div>
+       <div class="gallery-item">
+        <div class="gallery-item-title">
+         E-commerce Platform
+        </div>
+        <div class="gallery-item-text">
+         Optimized UX design increasing conversions by 340%
+        </div>
+       </div>
+       <div class="gallery-item">
+        <div class="gallery-item-title">
+         Digital Campaign
+        </div>
+        <div class="gallery-item-text">
+         Multi-channel campaign reaching 2M+ engaged users
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Scene 4: Why Choose Us Section (30-40s) -->
+    <div class="why-choose-section">
+     <div class="scene-content">
+      <div class="section-title" style="animation: slideInScene 1s ease-out forwards;">
+       Why Choose LUMINOVA
+      </div>
+      <div class="section-content" style="animation: slideInScene 1s ease-out forwards 0.3s; opacity: 0;">
+       We combine creative excellence with technical expertise to deliver results that matter. Our team is dedicated to bringing your vision to life with precision and passion.
+      </div>
+      <div class="gallery-grid" style="animation: slideInScene 1s ease-out forwards 0.6s; opacity: 0;">
+       <div class="gallery-item">
+        <div class="gallery-item-title">
+         Award-Winning Team
+        </div>
+        <div class="gallery-item-text">
+         Industry-recognized designers and strategists
+        </div>
+       </div>
+       <div class="gallery-item">
+        <div class="gallery-item-title">
+         Proven Results
+        </div>
+        <div class="gallery-item-text">
+         Track record of successful transformations
+        </div>
+       </div>
+       <div class="gallery-item">
+        <div class="gallery-item-title">
+         24/7 Support
+        </div>
+        <div class="gallery-item-text">
+         Dedicated support through every project phase
+        </div>
+       </div>
+      </div><button class="cta-button" style="animation: slideInScene 1s ease-out forwards 0.9s; opacity: 0;">Get Started Today</button>
+     </div>
+    </div><!-- Scene 5: End Scene with Credits (40-50s) -->
+    <div class="end-scene">
+     <div class="end-content">
+      <div class="end-title">
+       ✨ THANK YOU ✨
+      </div>
+      <div class="end-divider"></div>
+      <div class="end-tagline">
+       Let's create something extraordinary together
+      </div><button class="end-cta"> Start Your Journey </button>
+      <div class="social-icons">
+       <div class="social-icon" title="Email">
+        📧
+       </div>
+       <div class="social-icon" title="Instagram">
+        📱
+       </div>
+       <div class="social-icon" title="LinkedIn">
+        💼
+       </div>
+       <div class="social-icon" title="Twitter">
+        🐦
+       </div>
+      </div>
+      <div class="end-footer">
+       <div class="copyright">
+        © 2024 LUMINOVA STUDIOS. All rights reserved.
+       </div>
+       <div class="credit">
+        Crafted with passion and precision
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><button class="audio-control" id="soundToggle" title="Toggle Sound">🔊</button> <button class="control-btn" id="replayBtn" title="Replay">↻</button>
+  <div class="timeline-bar" id="timelineBar"></div>
+  <script>
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    let isMuted = false;
+
+    // Soft, pleasant sound design with minimal volume
+    function playNote(frequency, duration, time, volume = 0.04, waveform = 'sine') {
+      if (isMuted) return;
+
+      const now = audioContext.currentTime + (time / 1000);
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+      
+      osc.type = waveform;
+      osc.frequency.setValueAtTime(frequency, now);
+      
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(volume * 0.3, now + 0.1);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
+    // Gentle chord progression (brand aesthetic)
+    function playChord(frequencies, duration, time, volume = 0.03) {
+      if (isMuted) return;
+      frequencies.forEach(freq => playNote(freq, duration, time, volume * 0.3, 'sine'));
+    }
+
+    // Generate animated particles
+    function generateParticles() {
+      const field = document.getElementById('particleField');
+      field.innerHTML = '';
+      const particleCount = 150;
+
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        
+        const startX = Math.random() * window.innerWidth;
+        const startY = Math.random() * window.innerHeight;
+        const size = Math.random() * 2 + 0.5;
+        const color = ['#ff6b9d', '#ffa502', '#4facfe'][Math.floor(Math.random() * 3)];
+        
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.background = color;
+        particle.style.left = startX + 'px';
+        particle.style.top = startY + 'px';
+        
+        field.appendChild(particle);
+
+        const delay = Math.random() * 5000;
+        const duration = 5000 + Math.random() * 4000;
+        
+        setTimeout(() => {
+          particle.animate([
+            { 
+              left: startX + 'px',
+              top: startY + 'px',
+              opacity: 0.3,
+              transform: 'scale(1) rotate(0deg)'
+            },
+            { 
+              left: window.innerWidth / 2 + (Math.random() - 0.5) * 400 + 'px',
+              top: window.innerHeight / 2 + (Math.random() - 0.5) * 300 + 'px',
+              opacity: 0,
+              transform: 'scale(0.5) rotate(360deg)'
+            }
+          ], {
+            duration: duration,
+            easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+            fill: 'forwards'
+          });
+        }, delay);
+      }
+    }
+
+    // Gentle, pleasant brand sound sequence (40 seconds) - Minimal & Elegant
+    function playSequence() {
+      // 0.5s - Tagline appears: soft intro
+      playNote(440, 0.8, 500, 0.04);
+      
+      // 1.5s - LUMINOVA title slides in
+      setTimeout(() => {
+        playChord([440, 523], 1, 0, 0.035);
+      }, 1500);
+      
+      // 2.1s - STUDIOS title slides in
+      setTimeout(() => {
+        playNote(587, 0.6, 0, 0.04);
+      }, 2100);
+      
+      // 3.0s - Divider line appears
+      setTimeout(() => {
+        playChord([440, 523, 587], 0.8, 0, 0.03);
+      }, 3000);
+      
+      // 3.6s - Description text reveals
+      setTimeout(() => {
+        playNote(392, 1.2, 0, 0.035);
+      }, 3600);
+      
+      // 5.2s - Feature block 1 (Creative Excellence)
+      setTimeout(() => {
+        playChord([523, 659], 0.7, 0, 0.04);
+      }, 5200);
+      
+      // 6.0s - Feature block 2 (Digital Mastery)
+      setTimeout(() => {
+        playChord([587, 659], 0.7, 0, 0.04);
+      }, 6000);
+      
+      // 6.8s - Feature block 3 (Future Forward)
+      setTimeout(() => {
+        playChord([659, 784], 0.7, 0, 0.04);
+      }, 6800);
+      
+      // 8.4s - Animated dots pulse in
+      setTimeout(() => {
+        playChord([440, 523, 587], 0.9, 0, 0.035);
+      }, 8400);
+      
+      // 9.2s - Final message appears
+      setTimeout(() => {
+        playChord([523, 659, 784], 1.2, 0, 0.04);
+      }, 9200);
+      
+      // 10-40s - Subtle ambient background (gentle, present but not intrusive)
+      setTimeout(() => {
+        playChord([330, 440, 523], 30, 0, 0.015); // Very soft ambient base
+      }, 10000);
+      
+      // Gentle melodic touches throughout (understated)
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          const delay = 12000 + (i * 5500);
+          playNote(440 + (i * 50), 0.5, 0, 0.02);
+        }, 12000 + (i * 5500));
+      }
+      
+      // Soft closing chord at 38s
+      setTimeout(() => {
+        playChord([440, 523, 587], 2, 0, 0.02);
+      }, 38000);
+
+      // Scene 5 - End sequence (40-50s)
+      // 40s - Thank you title appears
+      setTimeout(() => {
+        playChord([523, 659, 784], 1.5, 0, 0.045);
+      }, 40000);
+
+      // 41s - Divider slides in
+      setTimeout(() => {
+        playNote(659, 0.8, 0, 0.04);
+      }, 41000);
+
+      // 42s - Tagline appears
+      setTimeout(() => {
+        playChord([587, 659, 784], 1, 0, 0.035);
+      }, 42000);
+
+      // 44s - CTA button appears with emphasis
+      setTimeout(() => {
+        playChord([440, 523, 659], 1.2, 0, 0.045);
+      }, 44000);
+
+      // 46s - Social icons pop in with staggered effect
+      setTimeout(() => {
+        playNote(523, 0.3, 0, 0.03);
+      }, 46000);
+      setTimeout(() => {
+        playNote(587, 0.3, 0, 0.03);
+      }, 46300);
+      setTimeout(() => {
+        playNote(659, 0.3, 0, 0.03);
+      }, 46600);
+      setTimeout(() => {
+        playNote(784, 0.3, 0, 0.03);
+      }, 46900);
+
+      // 48s - Footer appears with closing melody
+      setTimeout(() => {
+        playChord([440, 523, 587, 659], 2, 0, 0.02);
+      }, 48000);
+
+      // 49.5s - Final closing note (grand finale)
+      setTimeout(() => {
+        playChord([330, 440, 523, 659, 784], 0.8, 0, 0.04);
+      }, 49500);
+    }
+
+    // Replay function
+    function replaySequence() {
+      generateParticles();
+      playSequence();
+      // Reset timeline bar animation
+      const timelineBar = document.getElementById('timelineBar');
+      timelineBar.style.animation = 'none';
+      setTimeout(() => {
+        timelineBar.style.animation = 'progressBar 40s linear infinite';
+      }, 10);
+    }
+
+    // Event listeners
+    document.getElementById('replayBtn').addEventListener('click', replaySequence);
+    
+    document.getElementById('soundToggle').addEventListener('click', (e) => {
+      isMuted = !isMuted;
+      e.textContent = isMuted ? '🔇' : '🔊';
+      e.style.opacity = isMuted ? '0.5' : '1';
+    });
+
+    // Initialize
+    window.addEventListener('load', () => {
+      generateParticles();
+      setTimeout(() => playSequence(), 100);
+    });
+
+    // Auto-replay every 50 seconds (5 scenes x 10 seconds each)
+    setInterval(() => {
+      replaySequence();
+    }, 50500);
+
+    // Make end CTA button functional
+    document.querySelector('.end-cta').addEventListener('click', () => {
+      alert('Welcome to LUMINOVA STUDIOS! Contact us to start your project.');
+    });
+
+    // Make social icons interactive
+    document.querySelectorAll('.social-icon').forEach((icon, index) => {
+      icon.addEventListener('click', () => {
+        const icons = ['Email us', 'Follow on Instagram', 'Connect on LinkedIn', 'Follow on Twitter'];
+        alert(icons[index]);
+      });
+    });
+ </body>
+</html></script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ead551ea25a4f22',t:'MTc3NTk0NTU0My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

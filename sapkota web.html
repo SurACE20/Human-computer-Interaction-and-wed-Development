@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greenfield Community Wellbeing Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,700;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #6b8f6e;
+    --sage-light: #a8c5ab;
+    --sage-dark: #3d5c40;
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --terracotta: #c4674a;
+    --gold: #d4a843;
+    --charcoal: #2a2a2a;
+    --mid-grey: #6b6b6b;
+    --light-grey: #e8e4dc;
+    --nav-h: 70px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--light-grey);
+    height: var(--nav-h);
+    display: flex; align-items: center;
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--sage-dark);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .logo-dot {
+    width: 10px; height: 10px;
+    background: var(--terracotta);
+    border-radius: 50%;
+  }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.9rem; font-weight: 400;
+    color: var(--mid-grey); text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sage-dark); }
+  .nav-book {
+    background: var(--sage);
+    color: white !important;
+    padding: 0.55rem 1.3rem;
+    border-radius: 100px;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-book:hover { background: var(--sage-dark) !important; color: white !important; }
+
+  /* Hamburger */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 6px;
+    background: none; border: none;
+  }
+  .hamburger span {
+    width: 24px; height: 2px;
+    background: var(--charcoal);
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+  .mobile-menu {
+    display: none;
+    position: fixed; top: var(--nav-h); left: 0; width: 100%;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--light-grey);
+    padding: 1.5rem 2rem;
+    z-index: 99;
+    flex-direction: column; gap: 1rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-size: 1rem; color: var(--charcoal);
+    text-decoration: none; font-weight: 400;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--light-grey);
+  }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    padding-top: var(--nav-h);
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-circle {
+    position: absolute; right: -100px; top: 50%;
+    transform: translateY(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--sage-light) 0%, transparent 70%);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .hero-text {
+    padding: 4rem 2rem 4rem 6rem;
+    max-width: 600px;
+    animation: fadeUp 0.9s ease both;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    font-weight: 500;
+    color: var(--terracotta);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-text h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+  }
+  .hero-text h1 em {
+    font-style: italic; color: var(--sage);
+  }
+  .hero-text p {
+    font-size: 1.05rem; line-height: 1.7;
+    color: var(--mid-grey); max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--sage-dark);
+    color: white;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-size: 0.95rem; font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--sage); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1.5px solid var(--sage);
+    color: var(--sage-dark);
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-size: 0.95rem; font-weight: 500;
+    text-decoration: none;
+    transition: 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--sage); color: white; }
+  .hero-visual {
+    padding: 4rem 4rem 4rem 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-card-stack {
+    position: relative; width: 340px; height: 380px;
+  }
+  .hcard {
+    position: absolute;
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  }
+  .hcard:nth-child(1) {
+    width: 280px; top: 0; left: 30px;
+    background: var(--sage-dark); color: white;
+    animation: fadeUp 1s 0.2s both;
+  }
+  .hcard:nth-child(2) {
+    width: 240px; bottom: 40px; left: 0;
+    background: white;
+    animation: fadeUp 1s 0.35s both;
+  }
+  .hcard:nth-child(3) {
+    width: 200px; bottom: 0; right: 0;
+    background: var(--gold); color: white;
+    animation: fadeUp 1s 0.5s both;
+  }
+  .hcard h3 { font-family: 'Fraunces', serif; font-size: 1.1rem; margin-bottom: 0.4rem; }
+  .hcard p { font-size: 0.82rem; opacity: 0.85; line-height: 1.5; }
+  .hcard .icon { font-size: 1.5rem; margin-bottom: 0.6rem; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.15em;
+    font-weight: 500; color: var(--terracotta);
+    text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700; line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--mid-grey);
+    max-width: 520px; line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--warm-white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid var(--light-grey);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  }
+  .service-icon {
+    width: 50px; height: 50px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.2rem;
+  }
+  .service-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem; font-weight: 500;
+    margin-bottom: 0.6rem;
+  }
+  .service-card p { font-size: 0.88rem; color: var(--mid-grey); line-height: 1.6; }
+  .service-tag {
+    display: inline-block;
+    margin-top: 1.2rem;
+    font-size: 0.78rem; font-weight: 500;
+    color: var(--sage-dark);
+    letter-spacing: 0.05em;
+  }
+  .service-tag::after { content: ' →'; }
+
+  /* Accordion for service detail */
+  .accordion { margin-top: 2rem; }
+  .acc-item {
+    border: 1px solid var(--light-grey);
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+  }
+  .acc-header {
+    width: 100%; background: white;
+    padding: 1.2rem 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 500;
+    color: var(--charcoal);
+    transition: background 0.2s;
+  }
+  .acc-header:hover { background: var(--cream); }
+  .acc-arrow {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--sage-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .acc-item.open .acc-arrow { transform: rotate(180deg); }
+  .acc-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s ease;
+    background: white;
+  }
+  .acc-body-inner {
+    padding: 0 1.5rem 1.5rem;
+    font-size: 0.88rem; color: var(--mid-grey); line-height: 1.7;
+  }
+
+  /* ── EVENTS ── */
+  #events { background: var(--cream); }
+  .events-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; }
+  .cal-widget {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    border: 1px solid var(--light-grey);
+    height: fit-content;
+  }
+  .cal-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1.2rem;
+  }
+  .cal-nav button {
+    background: none; border: none; cursor: pointer;
+    font-size: 1rem; color: var(--mid-grey);
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+  }
+  .cal-nav button:hover { background: var(--light-grey); }
+  .cal-nav h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem; font-weight: 500;
+  }
+  .cal-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .cal-day-label {
+    text-align: center; font-size: 0.7rem;
+    font-weight: 500; color: var(--mid-grey);
+    padding: 4px 0;
+    letter-spacing: 0.05em;
+  }
+  .cal-day {
+    text-align: center; padding: 6px 4px;
+    border-radius: 8px;
+    font-size: 0.82rem; cursor: pointer;
+    transition: background 0.15s;
+    min-width: 0;
+  }
+  .cal-day:hover { background: var(--cream); }
+  .cal-day.today { background: var(--sage); color: white; font-weight: 600; }
+  .cal-day.has-event { position: relative; }
+  .cal-day.has-event::after {
+    content: '';
+    position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
+    width: 4px; height: 4px;
+    background: var(--terracotta); border-radius: 50%;
+  }
+  .cal-day.empty { opacity: 0; pointer-events: none; }
+  .event-list { display: flex; flex-direction: column; gap: 1rem; }
+  .event-item {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    border: 1px solid var(--light-grey);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .event-item:hover { transform: translateX(4px); box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+  .event-date {
+    background: var(--sage-dark);
+    color: white;
+    border-radius: 12px;
+    padding: 0.6rem 0.8rem;
+    text-align: center;
+    flex-shrink: 0;
+    min-width: 54px;
+  }
+  .event-date .day { font-size: 1.4rem; font-weight: 700; line-height: 1; }
+  .event-date .month { font-size: 0.7rem; letter-spacing: 0.08em; opacity: 0.85; margin-top: 2px; }
+  .event-info h4 { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.3rem; }
+  .event-info p { font-size: 0.82rem; color: var(--mid-grey); line-height: 1.5; }
+  .event-tag {
+    display: inline-block; margin-top: 0.6rem;
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em;
+    padding: 0.25rem 0.7rem; border-radius: 100px;
+  }
+  .tag-green { background: #d4ead6; color: var(--sage-dark); }
+  .tag-orange { background: #fce8e1; color: var(--terracotta); }
+  .tag-gold { background: #fdf0d5; color: #8a6520; }
+
+  /* ── BOOKING ── */
+  #booking { background: var(--warm-white); }
+  .booking-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .wizard-progress {
+    display: flex; gap: 0; margin-bottom: 2.5rem;
+  }
+  .wiz-step {
+    display: flex; align-items: center; gap: 0.5rem; flex: 1;
+  }
+  .wiz-step:not(:last-child)::after {
+    content: '';
+    flex: 1; height: 2px;
+    background: var(--light-grey);
+    margin: 0 0.5rem;
+  }
+  .wiz-step.done::after { background: var(--sage); }
+  .wiz-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 600;
+    background: var(--light-grey); color: var(--mid-grey);
+    flex-shrink: 0;
+    transition: 0.3s;
+  }
+  .wiz-step.active .wiz-num { background: var(--sage); color: white; }
+  .wiz-step.done .wiz-num { background: var(--sage-dark); color: white; }
+  .wiz-label { font-size: 0.75rem; color: var(--mid-grey); white-space: nowrap; }
+  .wiz-step.active .wiz-label { color: var(--sage-dark); font-weight: 500; }
+
+  .form-step { display: none; }
+  .form-step.active { display: block; }
+  .form-group { margin-bottom: 1.3rem; }
+  .form-group label {
+    display: block; font-size: 0.82rem; font-weight: 500;
+    color: var(--charcoal); margin-bottom: 0.4rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 0.75rem 1rem;
+    border: 1.5px solid var(--light-grey);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--charcoal);
+    background: white;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--sage); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-btns { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .btn-next {
+    background: var(--sage); color: white;
+    padding: 0.8rem 2rem; border-radius: 100px;
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .btn-next:hover { background: var(--sage-dark); }
+  .btn-back {
+    background: none; border: 1.5px solid var(--light-grey);
+    color: var(--mid-grey);
+    padding: 0.8rem 1.5rem; border-radius: 100px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    transition: 0.2s;
+  }
+  .btn-back:hover { border-color: var(--sage); color: var(--sage); }
+  .booking-info { padding-top: 1rem; }
+  .booking-info h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem; margin-bottom: 1rem;
+  }
+  .info-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: var(--cream);
+    border-radius: 12px;
+  }
+  .info-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+  .info-item h4 { font-size: 0.88rem; font-weight: 500; margin-bottom: 0.25rem; }
+  .info-item p { font-size: 0.82rem; color: var(--mid-grey); line-height: 1.5; }
+  .success-msg {
+    display: none;
+    text-align: center; padding: 2rem;
+    background: var(--cream); border-radius: 16px;
+  }
+  .success-msg .tick { font-size: 3rem; margin-bottom: 1rem; }
+  .success-msg h3 { font-family: 'Fraunces', serif; font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .success-msg p { color: var(--mid-grey); font-size: 0.9rem; }
+
+  /* ── NEWS ── */
+  #news { background: var(--cream); }
+  .news-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .news-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--light-grey);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .news-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,0.08); }
+  .news-thumb {
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+  }
+  .news-card.featured .news-thumb { height: 220px; font-size: 3.5rem; }
+  .news-body { padding: 1.5rem; }
+  .news-body .tag {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em;
+    color: var(--terracotta); text-transform: uppercase; margin-bottom: 0.6rem;
+  }
+  .news-body h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem; font-weight: 500; margin-bottom: 0.5rem; line-height: 1.4;
+  }
+  .news-card.featured .news-body h3 { font-size: 1.3rem; }
+  .news-body p { font-size: 0.82rem; color: var(--mid-grey); line-height: 1.6; }
+  .news-meta { font-size: 0.75rem; color: var(--mid-grey); margin-top: 0.8rem; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--sage-dark); color: white; }
+  #contact .section-title { color: white; }
+  #contact .section-sub { color: rgba(255,255,255,0.7); }
+  #contact .section-label { color: var(--sage-light); }
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .contact-methods { display: flex; flex-direction: column; gap: 1.2rem; }
+  .contact-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.2rem;
+    background: rgba(255,255,255,0.08);
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .contact-item .icon { font-size: 1.3rem; flex-shrink: 0; }
+  .contact-item h4 { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.2rem; }
+  .contact-item p { font-size: 0.82rem; color: rgba(255,255,255,0.65); line-height: 1.5; }
+  .contact-form input,
+  .contact-form textarea,
+  .contact-form select {
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    color: white;
+  }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: rgba(255,255,255,0.4); }
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: var(--sage-light); }
+  .contact-form label { color: rgba(255,255,255,0.85); }
+  .btn-white {
+    background: white; color: var(--sage-dark);
+    padding: 0.85rem 2rem; border-radius: 100px;
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 500;
+    transition: 0.2s;
+  }
+  .btn-white:hover { background: var(--cream); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal); color: rgba(255,255,255,0.6);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.82rem;
+  }
+  footer a { color: var(--sage-light); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    #home { grid-template-columns: 1fr; }
+    .hero-text { padding: 3rem 2rem; }
+    .hero-visual { display: none; }
+    .events-layout { grid-template-columns: 1fr; }
+    .booking-layout { grid-template-columns: 1fr; }
+    .contact-layout { grid-template-columns: 1fr; }
+    .news-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .hero-text h1 { font-size: 2.4rem; }
+  }
+
+</style>
+</head>
+<body>
+
+
+<!-- NAV -->
+<nav role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#home" class="logo" aria-label="Greenfield Wellbeing Hub home">
+      <span class="logo-dot" aria-hidden="true"></span>
+      Greenfield Wellbeing Hub
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#booking" class="nav-book">Book a Session</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+  <a href="#home" onclick="closeMobileMenu()">Home</a>
+  <a href="#services" onclick="closeMobileMenu()">Services</a>
+  <a href="#events" onclick="closeMobileMenu()">Events</a>
+  <a href="#news" onclick="closeMobileMenu()">News</a>
+  <a href="#booking" onclick="closeMobileMenu()">Book a Session</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact Us</a>
+</div>
+
+<!-- HERO -->
+<section id="home" aria-label="Homepage hero">
+  <div class="hero-bg-circle" aria-hidden="true"></div>
+  <div class="hero-text">
+    <span class="hero-tag">Your Local Wellbeing Resource</span>
+    <h1>Stronger together, <em>healthier</em> communities</h1>
+    <p>The Greenfield Community Wellbeing Hub connects residents to mental health support, fitness programmes, family services, and events — all in one place, free of charge.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#booking" class="btn-outline">Book a Session</a>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="hero-card-stack">
+      <div class="hcard">
+        <div class="icon">🧠</div>
+        <h3>Mental Health Drop-In</h3>
+        <p>Free counselling sessions every Tuesday & Thursday</p>
+      </div>
+      <div class="hcard">
+        <div class="icon">🏃</div>
+        <h3>Active Seniors</h3>
+        <p>Gentle exercise classes for over 60s</p>
+      </div>
+      <div class="hcard">
+        <div class="icon">📅</div>
+        <h3>Next Event</h3>
+        <p>Yoga in the Park — 12 Apr</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <p class="section-label">What We Offer</p>
+    <h2 class="section-title">Services for every resident</h2>
+    <p class="section-sub">From mental health support to fitness classes and family guidance — our hub provides free, accessible services to support you at every stage of life.</p>
+
+    <div class="services-grid" role="list">
+      <article class="service-card" role="listitem">
+        <div class="service-icon" style="background:#d4ead6;">🧠</div>
+        <h3>Mental Health Support</h3>
+        <p>Free one-to-one counselling, group therapy sessions, and a weekly mindfulness workshop led by qualified practitioners.</p>
+        <span class="service-tag">Learn more</span>
+      </article>
+      <article class="service-card" role="listitem">
+        <div class="service-icon" style="background:#fce8e1;">🏋️</div>
+        <h3>Physical Activity</h3>
+        <p>Classes for all fitness levels including yoga, Pilates, walking groups, and swimming sessions at the local leisure centre.</p>
+        <span class="service-tag">Learn more</span>
+      </article>
+      <article class="service-card" role="listitem">
+        <div class="service-icon" style="background:#fdf0d5;">👨‍👩‍👧</div>
+        <h3>Family Support</h3>
+        <p>Parenting programmes, young carer support, and early intervention services for families navigating difficult times.</p>
+        <span class="service-tag">Learn more</span>
+      </article>
+      <article class="service-card" role="listitem">
+        <div class="service-icon" style="background:#e8e4f8;">🍽️</div>
+        <h3>Nutrition & Healthy Eating</h3>
+        <p>Cooking workshops, food bank referrals, and dietitian drop-ins to help you make the most of every meal.</p>
+        <span class="service-tag">Learn more</span>
+      </article>
+      <article class="service-card" role="listitem">
+        <div class="service-icon" style="background:#daeef8;">💻</div>
+        <h3>Digital Inclusion</h3>
+        <p>Free IT literacy sessions helping older adults and those new to technology gain confidence online.</p>
+        <span class="service-tag">Learn more</span>
+      </article>
+      <article class="service-card" role="listitem">
+        <div class="service-icon" style="background:#f8daea;">👴</div>
+        <h3>Older Adult Services</h3>
+        <p>Befriending schemes, social clubs, carer respite, and health monitoring to support independence and connection.</p>
+        <span class="service-tag">Learn more</span>
+      </article>
+    </div>
+
+    <!-- Accordion -->
+    <div class="accordion" aria-label="Service details">
+      <p style="font-family:'Fraunces',serif; font-size:1.2rem; margin-bottom:1rem; margin-top:2.5rem; font-weight:500;">Frequently asked questions</p>
+      <div class="acc-item" id="acc1">
+        <button class="acc-header" onclick="toggleAcc('acc1')" aria-expanded="false">
+          Are the services free to access?
+          <span class="acc-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="acc-body"><div class="acc-body-inner">Yes — all services at the Greenfield Wellbeing Hub are fully funded by the local authority and completely free for all residents. There are no hidden charges or membership fees.</div></div>
+      </div>
+      <div class="acc-item" id="acc2">
+        <button class="acc-header" onclick="toggleAcc('acc2')" aria-expanded="false">
+          Do I need a GP referral to access mental health support?
+          <span class="acc-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="acc-body"><div class="acc-body-inner">No referral is needed. You can self-refer by booking directly through our website or by calling our reception team. We welcome anyone who feels they could benefit from support.</div></div>
+      </div>
+      <div class="acc-item" id="acc3">
+        <button class="acc-header" onclick="toggleAcc('acc3')" aria-expanded="false">
+          Is the hub accessible for wheelchair users?
+          <span class="acc-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="acc-body"><div class="acc-body-inner">Absolutely. Our building is fully wheelchair accessible, with step-free entry, accessible toilets, a hearing loop, and on-site parking including Blue Badge spaces. Please contact us if you have specific accessibility requirements.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="container">
+    <p class="section-label">What's On</p>
+    <h2 class="section-title">Community workshops & events</h2>
+    <p class="section-sub">Join our calendar of free activities, workshops, and social gatherings open to all residents.</p>
+
+    <div class="events-layout">
+      <!-- Calendar -->
+      <div>
+        <div class="cal-widget" aria-label="Event calendar April 2026">
+          <div class="cal-nav">
+            <button aria-label="Previous month">◀</button>
+            <h3>April 2026</h3>
+            <button aria-label="Next month">▶</button>
+          </div>
+          <div class="cal-grid" role="grid">
+            <div class="cal-day-label">Mo</div>
+            <div class="cal-day-label">Tu</div>
+            <div class="cal-day-label">We</div>
+            <div class="cal-day-label">Th</div>
+            <div class="cal-day-label">Fr</div>
+            <div class="cal-day-label">Sa</div>
+            <div class="cal-day-label">Su</div>
+            <!-- Row 1 -->
+            <div class="cal-day empty"></div>
+            <div class="cal-day">1</div>
+            <div class="cal-day">2</div>
+            <div class="cal-day">3</div>
+            <div class="cal-day has-event">4</div>
+            <div class="cal-day">5</div>
+            <div class="cal-day">6</div>
+            <!-- Row 2 -->
+            <div class="cal-day today" aria-label="Today, 7 April">7</div>
+            <div class="cal-day">8</div>
+            <div class="cal-day has-event">9</div>
+            <div class="cal-day">10</div>
+            <div class="cal-day has-event">11</div>
+            <div class="cal-day has-event">12</div>
+            <div class="cal-day">13</div>
+            <!-- Row 3 -->
+            <div class="cal-day has-event">14</div>
+            <div class="cal-day">15</div>
+            <div class="cal-day">16</div>
+            <div class="cal-day has-event">17</div>
+            <div class="cal-day">18</div>
+            <div class="cal-day">19</div>
+            <div class="cal-day">20</div>
+            <!-- Row 4 -->
+            <div class="cal-day">21</div>
+            <div class="cal-day has-event">22</div>
+            <div class="cal-day">23</div>
+            <div class="cal-day">24</div>
+            <div class="cal-day has-event">25</div>
+            <div class="cal-day">26</div>
+            <div class="cal-day">27</div>
+            <!-- Row 5 -->
+            <div class="cal-day">28</div>
+            <div class="cal-day">29</div>
+            <div class="cal-day">30</div>
+          </div>
+        </div>
+        <p style="font-size:0.78rem; color:var(--mid-grey); margin-top:0.8rem; text-align:center;">
+          <span style="color:var(--terracotta);">●</span> Events available on highlighted dates
+        </p>
+      </div>
+
+      <!-- Event list -->
+      <div class="event-list" aria-label="Upcoming events">
+        <article class="event-item">
+          <div class="event-date"><div class="day">11</div><div class="month">APR</div></div>
+          <div class="event-info">
+            <h4>Mindfulness & Meditation Morning</h4>
+            <p>Guided session for stress reduction and relaxation. Suitable for beginners. Mats provided. 9:30–11:00am, Room 3.</p>
+            <span class="event-tag tag-green">Mental Health</span>
+          </div>
+        </article>
+        <article class="event-item">
+          <div class="event-date"><div class="day">12</div><div class="month">APR</div></div>
+          <div class="event-info">
+            <h4>Yoga in the Park</h4>
+            <p>Outdoor yoga session with qualified instructor. All abilities welcome. Bring your own mat. Greenfield Park bandstand, 10am.</p>
+            <span class="event-tag tag-orange">Physical Activity</span>
+          </div>
+        </article>
+        <article class="event-item">
+          <div class="event-date"><div class="day">14</div><div class="month">APR</div></div>
+          <div class="event-info">
+            <h4>Family Cooking Workshop</h4>
+            <p>Learn to cook healthy budget meals. Ingredients provided. Children aged 6+ welcome with a guardian. 2:00–4:00pm, Kitchen Studio.</p>
+            <span class="event-tag tag-gold">Nutrition</span>
+          </div>
+        </article>
+        <article class="event-item">
+          <div class="event-date"><div class="day">17</div><div class="month">APR</div></div>
+          <div class="event-info">
+            <h4>Digital Skills Drop-In</h4>
+            <p>One-to-one help with smartphones, tablets, and online services including GP appointments. No booking required. 10am–1pm.</p>
+            <span class="event-tag tag-green">Digital Inclusion</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="container">
+    <p class="section-label">Register</p>
+    <h2 class="section-title">Book a session or event</h2>
+    <p class="section-sub">Use our simple booking form to secure your place. All sessions are free and open to Greenfield residents.</p>
+
+    <div class="booking-layout">
+      <div>
+        <!-- Wizard progress -->
+        <div class="wizard-progress" aria-label="Booking steps">
+          <div class="wiz-step active" id="step-ind-1">
+            <div class="wiz-num">1</div>
+            <span class="wiz-label">Your Details</span>
+          </div>
+          <div class="wiz-step" id="step-ind-2">
+            <div class="wiz-num">2</div>
+            <span class="wiz-label">Choose Session</span>
+          </div>
+          <div class="wiz-step" id="step-ind-3">
+            <div class="wiz-num">3</div>
+            <span class="wiz-label">Confirm</span>
+          </div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="form-step active" id="form-step-1" aria-labelledby="step-title-1">
+          <h3 id="step-title-1" style="font-family:'Fraunces',serif;font-size:1.2rem;margin-bottom:1.5rem;font-weight:500;">Your personal details</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First name <span aria-hidden="true" style="color:var(--terracotta);">*</span></label>
+              <input type="text" id="fname" name="fname" autocomplete="given-name" required placeholder="Jane">
+            </div>
+            <div class="form-group">
+              <label for="lname">Last name <span aria-hidden="true" style="color:var(--terracotta);">*</span></label>
+              <input type="text" id="lname" name="lname" autocomplete="family-name" required placeholder="Smith">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email address <span aria-hidden="true" style="color:var(--terracotta);">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required placeholder="jane@example.com">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="07700 000000">
+          </div>
+          <div class="form-btns">
+            <button class="btn-next" onclick="nextStep(1)" type="button">Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="form-step" id="form-step-2" aria-labelledby="step-title-2">
+          <h3 id="step-title-2" style="font-family:'Fraunces',serif;font-size:1.2rem;margin-bottom:1.5rem;font-weight:500;">Choose your session</h3>
+          <div class="form-group">
+            <label for="service">Service area <span aria-hidden="true" style="color:var(--terracotta);">*</span></label>
+            <select id="service" name="service" required>
+              <option value="">Select a service...</option>
+              <option>Mental Health Support</option>
+              <option>Physical Activity Class</option>
+              <option>Family Support</option>
+              <option>Nutrition Workshop</option>
+              <option>Digital Skills Drop-In</option>
+              <option>Older Adult Social Club</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="session-date">Preferred date <span aria-hidden="true" style="color:var(--terracotta);">*</span></label>
+            <input type="date" id="session-date" name="session-date" required>
+          </div>
+          <div class="form-group">
+            <label for="needs">Any accessibility or support needs?</label>
+            <textarea id="needs" name="needs" placeholder="e.g. wheelchair access, BSL interpreter, hearing loop…"></textarea>
+          </div>
+          <div class="form-btns">
+            <button class="btn-back" onclick="prevStep(2)" type="button">← Back</button>
+            <button class="btn-next" onclick="nextStep(2)" type="button">Review Booking →</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="form-step" id="form-step-3" aria-labelledby="step-title-3">
+          <h3 id="step-title-3" style="font-family:'Fraunces',serif;font-size:1.2rem;margin-bottom:1.5rem;font-weight:500;">Confirm your booking</h3>
+          <div style="background:var(--cream);border-radius:14px;padding:1.5rem;margin-bottom:1.5rem;font-size:0.88rem;line-height:1.8;color:var(--mid-grey);">
+            <p>Please review your details before confirming. A confirmation will be sent to your email address.</p>
+            <p style="margin-top:0.8rem;color:var(--charcoal);">By booking you agree to our <a href="#" style="color:var(--sage-dark);">terms of use</a> and acknowledge our <a href="#" style="color:var(--sage-dark);">privacy policy</a>.</p>
+          </div>
+          <div class="form-btns">
+            <button class="btn-back" onclick="prevStep(3)" type="button">← Back</button>
+            <button class="btn-next" onclick="submitBooking()" type="button">Confirm Booking ✓</button>
+          </div>
+        </div>
+
+        <!-- Success -->
+        <div class="success-msg" id="successMsg" role="alert" aria-live="polite">
+          <div class="tick">✅</div>
+          <h3>You're booked in!</h3>
+          <p>Thank you for registering. A confirmation has been sent to your email. We look forward to seeing you at the hub.</p>
+        </div>
+      </div>
+
+      <div class="booking-info">
+        <h3>Good to know before you visit</h3>
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <h4>Location</h4>
+            <p>Greenfield Community Centre, 14 Meadow Lane, Greenfield GF1 2AB</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div>
+            <h4>Opening Hours</h4>
+            <p>Monday – Friday: 8:30am – 7:00pm<br>Saturday: 9:00am – 2:00pm</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">♿</div>
+          <div>
+            <h4>Full Accessibility</h4>
+            <p>Step-free access, hearing loop, large-print materials, and assistance available on request.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🚌</div>
+          <div>
+            <h4>Getting Here</h4>
+            <p>Bus routes 12, 15 & 28 stop directly outside. Free car park with Blue Badge spaces at the rear.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="container">
+    <p class="section-label">Community Stories</p>
+    <h2 class="section-title">News & success stories</h2>
+    <p class="section-sub">Read about the real difference the hub is making across Greenfield — from personal journeys to community milestones.</p>
+
+    <div class="news-grid">
+      <article class="news-card featured">
+        <div class="news-thumb" style="background:#d4ead6;">🌱</div>
+        <div class="news-body">
+          <p class="tag">Success Story</p>
+          <h3>"The hub gave me confidence I didn't know I had" — Margaret, 68</h3>
+          <p>After joining the Digital Skills programme, Margaret can now video-call her grandchildren, manage her prescriptions online, and book GP appointments without help. Read her inspiring story.</p>
+          <p class="news-meta">3 April 2026 · 4 min read</p>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="news-thumb" style="background:#fce8e1;">🏃</div>
+        <div class="news-body">
+          <p class="tag">News</p>
+          <h3>New outdoor fitness trail opens in Greenfield Park</h3>
+          <p>The hub has partnered with the council to install a free fitness trail suitable for all abilities.</p>
+          <p class="news-meta">28 March 2026</p>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="news-thumb" style="background:#fdf0d5;">🤝</div>
+        <div class="news-body">
+          <p class="tag">Community</p>
+          <h3>Volunteer recruitment drive exceeds targets</h3>
+          <p>Over 80 new volunteers signed up last month to support hub services — a record high.</p>
+          <p class="news-meta">20 March 2026</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-layout">
+      <div>
+        <p class="section-label">Get in Touch</p>
+        <h2 class="section-title">We're here to help</h2>
+        <p class="section-sub">Whether you have a question, need support, or want to get involved — our team is ready to hear from you.</p>
+        <div class="contact-methods">
+          <div class="contact-item">
+            <div class="icon">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <p>0800 123 4567 (freephone)<br>Mon–Fri 8:30am – 6:00pm</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="icon">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <p>hello@greenfieldwellbeing.gov.uk<br>We aim to respond within 2 working days</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="icon">🚨</div>
+            <div>
+              <h4>In Crisis?</h4>
+              <p>If you or someone you know needs urgent mental health support, call <strong style="color:white;">116 123</strong> (Samaritans, free, 24/7) or dial 999.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-group">
+          <label for="c-name">Your name</label>
+          <input type="text" id="c-name" placeholder="Full name" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="c-email">Email address</label>
+          <input type="email" id="c-email" placeholder="your@email.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="c-subject">Subject</label>
+          <select id="c-subject">
+            <option>General enquiry</option>
+            <option>Service information</option>
+            <option>Volunteering</option>
+            <option>Partnership / referral</option>
+            <option>Accessibility request</option>
+            <option>Feedback or complaint</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="c-msg">Message</label>
+          <textarea id="c-msg" placeholder="How can we help you?"></textarea>
+        </div>
+        <button class="btn-white" type="button">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Greenfield Community Wellbeing Hub · Funded by Greenfield Local Authority · <a href="#">Accessibility</a> · <a href="#">Privacy Policy</a> · <a href="#">Cookie Policy</a></p>
+  <p style="margin-top:0.4rem;">Website designed to WCAG 2.1 AA standards.</p>
+</footer>
+
+<script>
+  /* Mobile menu */
+  function toggleMenu(btn) {
+    const menu = document.getElementById('mobileMenu');
+    const open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }
+  function closeMobileMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.querySelector('.hamburger').setAttribute('aria-expanded', false);
+  }
+
+  /* Accordion */
+  function toggleAcc(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.acc-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.acc-body').style.maxHeight = '0';
+      i.querySelector('.acc-header').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      const body = item.querySelector('.acc-body');
+      body.style.maxHeight = body.scrollHeight + 'px';
+      item.querySelector('.acc-header').setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  /* Wizard */
+  let currentStep = 1;
+  const totalSteps = 3;
+
+  function nextStep(step) {
+    document.getElementById('form-step-' + step).classList.remove('active');
+    document.getElementById('form-step-' + (step + 1)).classList.add('active');
+    updateStepIndicators(step + 1);
+    currentStep = step + 1;
+  }
+  function prevStep(step) {
+    document.getElementById('form-step-' + step).classList.remove('active');
+    document.getElementById('form-step-' + (step - 1)).classList.add('active');
+    updateStepIndicators(step - 1);
+    currentStep = step - 1;
+  }
+  function updateStepIndicators(active) {
+    for (let i = 1; i <= totalSteps; i++) {
+      const el = document.getElementById('step-ind-' + i);
+      el.classList.remove('active', 'done');
+      if (i < active) el.classList.add('done');
+      else if (i === active) el.classList.add('active');
+    }
+  }
+  function submitBooking() {
+    document.getElementById('form-step-3').classList.remove('active');
+    document.getElementById('successMsg').style.display = 'block';
+    document.querySelector('.wizard-progress').style.opacity = '0.4';
+  }
+</script>
+</body>
+</html>

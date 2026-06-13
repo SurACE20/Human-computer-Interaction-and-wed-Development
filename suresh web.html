@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WellnessFlow</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+tailwind.config={theme:{extend:{fontFamily:{heading:['Space Grotesk','sans-serif'],body:['Outfit','sans-serif']},colors:{indigo:{950:'#1a1040'},purple:{950:'#2d1b69'}}}}}
+</script>
+  <style>
+html,body{height:100%;margin:0;font-family:'Outfit',sans-serif;scroll-behavior:smooth}
+*{box-sizing:border-box}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:rgba(26,16,64,0.5)}
+::-webkit-scrollbar-thumb{background:linear-gradient(to bottom,#818cf8,#c084fc);border-radius:3px}
+
+.glass{background:rgba(255,255,255,0.05);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1)}
+.glass-strong{background:rgba(255,255,255,0.08);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,0.15)}
+.glass-card{background:rgba(255,255,255,0.06);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.1);transition:all 0.4s cubic-bezier(0.4,0,0.2,1)}
+.glass-card:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);transform:translateY(-4px)}
+
+.gradient-text{background:linear-gradient(135deg,#818cf8,#c084fc,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gradient-border{position:relative}
+.gradient-border::before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(135deg,#818cf8,#c084fc,#f472b6);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+
+.btn-primary{background:linear-gradient(135deg,#6366f1,#a855f7,#ec4899);position:relative;overflow:hidden;transition:all 0.3s}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#818cf8,#c084fc,#f472b6);opacity:0;transition:opacity 0.3s}
+.btn-primary:hover::before{opacity:1}
+.btn-primary span{position:relative;z-index:1}
+
+.btn-secondary{border:1px solid rgba(129,140,248,0.4);background:rgba(129,140,248,0.1);transition:all 0.3s}
+.btn-secondary:hover{background:rgba(129,140,248,0.2);border-color:rgba(129,140,248,0.6)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 8px rgba(129,140,248,0.4))}50%{filter:drop-shadow(0 0 20px rgba(192,132,252,0.6))}}
+@keyframes pulse-ring{0%{transform:scale(0.8);opacity:0.5}50%{transform:scale(1.2);opacity:0}100%{transform:scale(0.8);opacity:0.5}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+
+.anim-fade-up{animation:fadeUp 0.7s ease-out forwards;opacity:0}
+.anim-fade-in{animation:fadeIn 0.5s ease-out forwards;opacity:0}
+.anim-float{animation:float 4s ease-in-out infinite}
+.anim-glow{animation:glow 3s ease-in-out infinite}
+.anim-slide-in{animation:slideIn 0.5s ease-out forwards;opacity:0}
+.anim-scale-in{animation:scaleIn 0.5s ease-out forwards;opacity:0}
+
+.delay-1{animation-delay:0.1s}.delay-2{animation-delay:0.2s}.delay-3{animation-delay:0.3s}.delay-4{animation-delay:0.4s}.delay-5{animation-delay:0.5s}.delay-6{animation-delay:0.6s}.delay-7{animation-delay:0.7s}.delay-8{animation-delay:0.8s}
+
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.3;pointer-events:none}
+.orb-1{width:400px;height:400px;background:radial-gradient(circle,#6366f1,transparent);top:-100px;left:-100px}
+.orb-2{width:350px;height:350px;background:radial-gradient(circle,#a855f7,transparent);bottom:-80px;right:-80px}
+.orb-3{width:300px;height:300px;background:radial-gradient(circle,#ec4899,transparent);top:50%;left:50%;transform:translate(-50%,-50%)}
+
+.nav-link{position:relative;padding:4px 0;color:rgba(255,255,255,0.7);transition:color 0.3s}
+.nav-link:hover{color:#fff}
+.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:linear-gradient(90deg,#818cf8,#c084fc);transition:width 0.3s}
+.nav-link:hover::after,.nav-link.active::after{width:100%}
+.nav-link.active{color:#fff}
+
+.page{display:none;opacity:0;transition:opacity 0.3s}
+.page.active{display:block;opacity:1}
+
+.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s}
+.faq-item.open .faq-answer{max-height:500px;padding-top:12px}
+.faq-item.open .faq-chevron{transform:rotate(180deg)}
+.faq-chevron{transition:transform 0.3s}
+
+.pricing-card{transition:all 0.4s}
+.pricing-card:hover{transform:translateY(-8px)}
+.pricing-popular{position:relative}
+.pricing-popular::before{content:'';position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:linear-gradient(135deg,#6366f1,#a855f7,#ec4899);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+
+.tab-btn{padding:8px 20px;border-radius:9999px;font-size:14px;transition:all 0.3s;color:rgba(255,255,255,0.6)}
+.tab-btn.active{background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff}
+.tab-btn:hover:not(.active){color:#fff;background:rgba(255,255,255,0.08)}
+
+.toast{position:fixed;bottom:24px;right:24px;z-index:9999;transform:translateY(100px);opacity:0;transition:all 0.4s}
+.toast.show{transform:translateY(0);opacity:1}
+
+input:focus,textarea:focus,select:focus{outline:none;border-color:rgba(129,140,248,0.6);box-shadow:0 0 0 3px rgba(129,140,248,0.15)}
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-indigo-950 text-white overflow-auto" id="app-body"><!-- NAVBAR -->
+  <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background:transparent">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20"><a href="#" onclick="navigate('home');return false" class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg btn-primary flex items-center justify-center">
+       <i data-lucide="heart-pulse" class="w-5 h-5 text-white"></i>
+      </div><span id="nav-title" class="font-heading font-bold text-lg">WellnessFlow</span> </a>
+     <div class="hidden md:flex items-center gap-6"><a href="#" onclick="navigate('home');return false" class="nav-link active font-body text-sm" data-page="home">Home</a> <a href="#" onclick="navigate('features');return false" class="nav-link font-body text-sm" data-page="features">Features</a> <a href="#" onclick="navigate('pricing');return false" class="nav-link font-body text-sm" data-page="pricing">Pricing</a> <a href="#" onclick="navigate('events');return false" class="nav-link font-body text-sm" data-page="events">Events</a> <a href="#" onclick="navigate('nutrition');return false" class="nav-link font-body text-sm" data-page="nutrition">Nutrition</a> <a href="#" onclick="navigate('locations');return false" class="nav-link font-body text-sm" data-page="locations">Studios</a> <a href="#" onclick="navigate('support');return false" class="nav-link font-body text-sm" data-page="support">Support</a>
+     </div>
+     <div class="hidden md:flex items-center gap-3"><button onclick="navigate('auth')" class="btn-secondary px-4 py-2 rounded-full text-sm font-medium">Sign In</button> <button onclick="navigate('auth')" class="btn-primary px-4 py-2 rounded-full text-sm font-medium"><span>Get Started</span></button>
+     </div><button id="mobile-toggle" class="md:hidden text-white p-2" onclick="toggleMobile()"><i data-lucide="menu" class="w-6 h-6"></i></button>
+    </div>
+   </div><!-- Mobile Menu -->
+   <div id="mobile-menu" class="md:hidden hidden glass-strong">
+    <div class="px-4 py-4 space-y-2"><a href="#" onclick="navigate('home');closeMobile();return false" class="block py-2 px-3 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition text-sm">Home</a> <a href="#" onclick="navigate('features');closeMobile();return false" class="block py-2 px-3 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition text-sm">Features</a> <a href="#" onclick="navigate('pricing');closeMobile();return false" class="block py-2 px-3 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition text-sm">Pricing</a> <a href="#" onclick="navigate('events');closeMobile();return false" class="block py-2 px-3 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition text-sm">Events</a> <a href="#" onclick="navigate('nutrition');closeMobile();return false" class="block py-2 px-3 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition text-sm">Nutrition</a> <a href="#" onclick="navigate('locations');closeMobile();return false" class="block py-2 px-3 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition text-sm">Studios</a> <a href="#" onclick="navigate('support');closeMobile();return false" class="block py-2 px-3 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition text-sm">Support</a> <a href="#" onclick="navigate('contact');closeMobile();return false" class="block py-2 px-3 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition text-sm">Contact</a>
+     <div class="pt-3 border-t border-white/10 flex gap-2"><button onclick="navigate('auth');closeMobile()" class="btn-secondary px-4 py-2 rounded-full text-sm flex-1">Sign In</button> <button onclick="navigate('auth');closeMobile()" class="btn-primary px-4 py-2 rounded-full text-sm flex-1"><span>Get Started</span></button>
+     </div>
+    </div>
+   </div>
+  </nav><!-- TOAST -->
+  <div id="toast" class="toast glass-strong rounded-xl px-5 py-3 flex items-center gap-3">
+   <i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i><span id="toast-msg" class="text-sm font-body"></span>
+  </div><!-- ==================== PAGES ==================== -->
+  <div id="pages-container" class="w-full"><!-- HOME PAGE -->
+   <div id="page-home" class="page active w-full"><!-- Hero -->
+    <section class="relative min-h-[600px] flex items-center overflow-hidden pt-24 pb-16">
+     <div class="orb orb-1 anim-float"></div>
+     <div class="orb orb-2 anim-float" style="animation-delay:2s"></div>
+     <div class="orb orb-3 anim-float" style="animation-delay:1s"></div>
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-8 anim-fade-up"><span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> <span class="text-xs font-body text-white/70">AI-Powered Wellness Platform</span>
+      </div>
+      <h1 id="hero-heading" class="font-heading font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight mb-6 anim-fade-up delay-1">Your AI-Powered<br><span class="gradient-text">Wellness Journey</span></h1>
+      <p id="hero-sub" class="font-body text-base sm:text-lg text-white/60 max-w-2xl mx-auto mb-10 anim-fade-up delay-2">Transform your health with personalized AI guidance, smart nutrition plans, guided meditation, and a supportive community.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center anim-fade-up delay-3"><button onclick="navigate('auth')" class="btn-primary px-8 py-3.5 rounded-full font-medium text-sm"><span id="cta-primary">Start Free Trial</span></button> <button onclick="navigate('features')" class="btn-secondary px-8 py-3.5 rounded-full font-medium text-sm flex items-center justify-center gap-2"><i data-lucide="play-circle" class="w-4 h-4"></i> <span id="cta-secondary">Watch Demo</span></button>
+      </div>
+      <div class="flex items-center justify-center gap-8 mt-12 anim-fade-up delay-4">
+       <div class="text-center">
+        <div class="font-heading font-bold text-2xl gradient-text">
+         50K+
+        </div>
+        <div class="text-xs text-white/50 font-body">
+         Active Users
+        </div>
+       </div>
+       <div class="w-px h-10 bg-white/10"></div>
+       <div class="text-center">
+        <div class="font-heading font-bold text-2xl gradient-text">
+         4.9★
+        </div>
+        <div class="text-xs text-white/50 font-body">
+         App Rating
+        </div>
+       </div>
+       <div class="w-px h-10 bg-white/10"></div>
+       <div class="text-center">
+        <div class="font-heading font-bold text-2xl gradient-text">
+         98%
+        </div>
+        <div class="text-xs text-white/50 font-body">
+         Satisfaction
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Features Preview -->
+    <section class="py-20 relative">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16"><span class="inline-block glass rounded-full px-4 py-1.5 text-xs font-body text-indigo-300 mb-4">Features</span>
+       <h2 class="font-heading font-bold text-3xl sm:text-4xl mb-4">Everything You Need to <span class="gradient-text">Thrive</span></h2>
+       <p class="font-body text-white/50 max-w-xl mx-auto">Comprehensive wellness tools powered by cutting-edge AI technology.</p>
+      </div>
+      <div id="home-features-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div class="text-center mt-12">
+       <button onclick="navigate('features')" class="btn-secondary px-6 py-3 rounded-full text-sm font-medium inline-flex items-center gap-2">Explore All Features <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+      </div>
+     </div>
+    </section><!-- How It Works -->
+    <section class="py-20 relative">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16"><span class="inline-block glass rounded-full px-4 py-1.5 text-xs font-body text-purple-300 mb-4">How It Works</span>
+       <h2 class="font-heading font-bold text-3xl sm:text-4xl mb-4">Simple Steps to <span class="gradient-text">Better Health</span></h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+       <div class="text-center glass-card rounded-2xl p-8">
+        <div class="w-16 h-16 rounded-2xl btn-primary flex items-center justify-center mx-auto mb-6">
+         <span class="text-2xl font-heading font-bold relative z-10">1</span>
+        </div>
+        <h3 class="font-heading font-semibold text-lg mb-3">Create Your Profile</h3>
+        <p class="font-body text-sm text-white/50">Tell us about your goals, preferences, and current wellness level.</p>
+       </div>
+       <div class="text-center glass-card rounded-2xl p-8">
+        <div class="w-16 h-16 rounded-2xl btn-primary flex items-center justify-center mx-auto mb-6">
+         <span class="text-2xl font-heading font-bold relative z-10">2</span>
+        </div>
+        <h3 class="font-heading font-semibold text-lg mb-3">Get AI Recommendations</h3>
+        <p class="font-body text-sm text-white/50">Our AI crafts personalized plans for nutrition, fitness, and mindfulness.</p>
+       </div>
+       <div class="text-center glass-card rounded-2xl p-8">
+        <div class="w-16 h-16 rounded-2xl btn-primary flex items-center justify-center mx-auto mb-6">
+         <span class="text-2xl font-heading font-bold relative z-10">3</span>
+        </div>
+        <h3 class="font-heading font-semibold text-lg mb-3">Track &amp; Transform</h3>
+        <p class="font-body text-sm text-white/50">Follow your progress with real-time analytics and adaptive coaching.</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Testimonials -->
+    <section class="py-20 relative">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16"><span class="inline-block glass rounded-full px-4 py-1.5 text-xs font-body text-pink-300 mb-4">Testimonials</span>
+       <h2 class="font-heading font-bold text-3xl sm:text-4xl mb-4">Loved by <span class="gradient-text">Thousands</span></h2>
+      </div>
+      <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+     </div>
+    </section><!-- CTA -->
+    <section class="py-20 relative">
+     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="glass-strong rounded-3xl p-10 md:p-16 relative overflow-hidden">
+       <div class="orb" style="width:200px;height:200px;background:radial-gradient(circle,#6366f1,transparent);top:-50px;right:-50px;opacity:0.2"></div>
+       <h2 class="font-heading font-bold text-3xl sm:text-4xl mb-4 relative z-10">Ready to Start Your <span class="gradient-text">Wellness Journey</span>?</h2>
+       <p class="font-body text-white/50 mb-8 relative z-10">Join 50,000+ people transforming their health with AI.</p><button onclick="navigate('auth')" class="btn-primary px-8 py-3.5 rounded-full font-medium text-sm relative z-10"><span>Get Started Free</span></button>
+      </div>
+     </div>
+    </section>
+   </div><!-- FEATURES PAGE -->
+   <div id="page-features" class="page w-full">
+    <section class="pt-28 pb-20 relative">
+     <div class="orb orb-1"></div>
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16"><span class="inline-block glass rounded-full px-4 py-1.5 text-xs font-body text-indigo-300 mb-4">Platform Features</span>
+       <h2 class="font-heading font-bold text-4xl sm:text-5xl mb-4">Powerful <span class="gradient-text">AI Wellness</span> Tools</h2>
+       <p class="font-body text-white/50 max-w-2xl mx-auto">Discover every feature designed to transform your wellbeing.</p>
+      </div>
+      <div id="features-full-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div><!-- Feature Detail Sections -->
+      <div class="mt-24 space-y-24" id="feature-details"></div>
+     </div>
+    </section>
+   </div><!-- PRICING PAGE -->
+   <div id="page-pricing" class="page w-full">
+    <section class="pt-28 pb-20 relative">
+     <div class="orb orb-2"></div>
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12"><span class="inline-block glass rounded-full px-4 py-1.5 text-xs font-body text-purple-300 mb-4">Pricing</span>
+       <h2 class="font-heading font-bold text-4xl sm:text-5xl mb-4">Simple, <span class="gradient-text">Transparent</span> Pricing</h2>
+       <p class="font-body text-white/50 max-w-xl mx-auto mb-8">Choose the plan that fits your wellness goals.</p>
+       <div class="inline-flex glass rounded-full p-1 gap-1"><button class="tab-btn active" onclick="toggleBilling(this,'monthly')">Monthly</button> <button class="tab-btn" onclick="toggleBilling(this,'annual')">Annual <span class="text-green-400 text-xs ml-1">-20%</span></button>
+       </div>
+      </div>
+      <div id="pricing-cards" class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-20"></div><!-- Comparison Table -->
+      <div class="glass-card rounded-2xl overflow-hidden">
+       <div class="p-6 border-b border-white/10">
+        <h3 class="font-heading font-semibold text-xl">Feature Comparison</h3>
+       </div>
+       <div class="overflow-x-auto" id="comparison-table"></div>
+      </div>
+     </div>
+    </section>
+   </div><!-- EVENTS PAGE -->
+   <div id="page-events" class="page w-full">
+    <section class="pt-28 pb-20 relative">
+     <div class="orb orb-3"></div>
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12"><span class="inline-block glass rounded-full px-4 py-1.5 text-xs font-body text-pink-300 mb-4">Events &amp; Workshops</span>
+       <h2 class="font-heading font-bold text-4xl sm:text-5xl mb-4">Upcoming <span class="gradient-text">Wellness Events</span></h2>
+       <p class="font-body text-white/50 max-w-xl mx-auto mb-8">Join live sessions with world-class wellness experts.</p>
+       <div class="flex flex-wrap justify-center gap-2" id="event-filters"></div>
+      </div>
+      <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+     </div>
+    </section>
+   </div><!-- NUTRITION PAGE -->
+   <div id="page-nutrition" class="page w-full">
+    <section class="pt-28 pb-20 relative">
+     <div class="orb orb-1"></div>
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16"><span class="inline-block glass rounded-full px-4 py-1.5 text-xs font-body text-green-300 mb-4">AI Nutrition</span>
+       <h2 class="font-heading font-bold text-4xl sm:text-5xl mb-4">Smart <span class="gradient-text">Nutrition Plans</span></h2>
+       <p class="font-body text-white/50 max-w-xl mx-auto">Personalized meal plans and recipes crafted by AI for your unique needs.</p>
+      </div><!-- Nutrition Plans -->
+      <div id="nutrition-plans" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20"></div><!-- Recipes Section -->
+      <div class="mb-8">
+       <h3 class="font-heading font-bold text-2xl mb-2">Featured <span class="gradient-text">Recipes</span></h3>
+       <p class="font-body text-white/50 text-sm">AI-curated recipes matched to your nutrition goals.</p>
+      </div>
+      <div id="recipes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+     </div>
+    </section>
+   </div><!-- LOCATIONS PAGE -->
+   <div id="page-locations" class="page w-full">
+    <section class="pt-28 pb-20 relative">
+     <div class="orb orb-2"></div>
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16"><span class="inline-block glass rounded-full px-4 py-1.5 text-xs font-body text-indigo-300 mb-4">Studio Locations</span>
+       <h2 class="font-heading font-bold text-4xl sm:text-5xl mb-4">Find Your <span class="gradient-text">Wellness Studio</span></h2>
+       <p class="font-body text-white/50 max-w-xl mx-auto">Premium studios designed for the ultimate wellness experience.</p>
+      </div>
+      <div id="locations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+     </div>
+    </section>
+   </div><!-- SUPPORT PAGE -->
+   <div id="page-support" class="page w-full">
+    <section class="pt-28 pb-20 relative">
+     <div class="orb orb-3"></div>
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16"><span class="inline-block glass rounded-full px-4 py-1.5 text-xs font-body text-purple-300 mb-4">Help Center</span>
+       <h2 class="font-heading font-bold text-4xl sm:text-5xl mb-4">How Can We <span class="gradient-text">Help</span>?</h2>
+       <div class="max-w-md mx-auto mt-6 relative"><input type="text" placeholder="Search for answers..." class="w-full glass rounded-full py-3 px-5 pr-12 text-sm font-body bg-transparent text-white border border-white/10 focus:border-indigo-400/60" aria-label="Search FAQ"> <i data-lucide="search" class="w-4 h-4 text-white/40 absolute right-4 top-1/2 -translate-y-1/2"></i>
+       </div>
+      </div><!-- Help Categories -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16" id="help-categories"></div><!-- FAQ -->
+      <div class="max-w-3xl mx-auto">
+       <h3 class="font-heading font-semibold text-xl mb-6">Frequently Asked Questions</h3>
+       <div id="faq-list" class="space-y-3"></div>
+      </div><!-- Contact CTA -->
+      <div class="text-center mt-16 glass-card rounded-2xl p-10">
+       <h3 class="font-heading font-semibold text-xl mb-3">Still Need Help?</h3>
+       <p class="font-body text-white/50 text-sm mb-6">Our support team is available 24/7.</p><button onclick="navigate('contact')" class="btn-primary px-6 py-3 rounded-full text-sm font-medium"><span>Contact Support</span></button>
+      </div>
+     </div>
+    </section>
+   </div><!-- CONTACT PAGE -->
+   <div id="page-contact" class="page w-full">
+    <section class="pt-28 pb-20 relative">
+     <div class="orb orb-1"></div>
+     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16"><span class="inline-block glass rounded-full px-4 py-1.5 text-xs font-body text-pink-300 mb-4">Contact</span>
+       <h2 class="font-heading font-bold text-4xl sm:text-5xl mb-4">Get in <span class="gradient-text">Touch</span></h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+       <div class="space-y-6">
+        <div class="glass-card rounded-2xl p-6 flex items-start gap-4">
+         <div class="w-10 h-10 rounded-xl bg-indigo-500/20 flex items-center justify-center flex-shrink-0">
+          <i data-lucide="mail" class="w-5 h-5 text-indigo-400"></i>
+         </div>
+         <div>
+          <h4 class="font-heading font-semibold text-sm mb-1">Email</h4>
+          <p class="font-body text-white/50 text-sm">hello@wellnessflow.ai</p>
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl p-6 flex items-start gap-4">
+         <div class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+          <i data-lucide="phone" class="w-5 h-5 text-purple-400"></i>
+         </div>
+         <div>
+          <h4 class="font-heading font-semibold text-sm mb-1">Phone</h4>
+          <p class="font-body text-white/50 text-sm">+1 (555) 123-4567</p>
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl p-6 flex items-start gap-4">
+         <div class="w-10 h-10 rounded-xl bg-pink-500/20 flex items-center justify-center flex-shrink-0">
+          <i data-lucide="map-pin" class="w-5 h-5 text-pink-400"></i>
+         </div>
+         <div>
+          <h4 class="font-heading font-semibold text-sm mb-1">Office</h4>
+          <p class="font-body text-white/50 text-sm">123 Wellness Ave, San Francisco, CA</p>
+         </div>
+        </div>
+       </div>
+       <form id="contact-form" class="glass-card rounded-2xl p-8 space-y-5" onsubmit="handleContact(event)">
+        <div>
+         <label for="cf-name" class="block font-body text-sm text-white/70 mb-1.5">Name</label><input id="cf-name" type="text" required class="w-full glass rounded-xl py-2.5 px-4 text-sm font-body bg-transparent text-white border border-white/10" placeholder="Your name">
+        </div>
+        <div>
+         <label for="cf-email" class="block font-body text-sm text-white/70 mb-1.5">Email</label><input id="cf-email" type="email" required class="w-full glass rounded-xl py-2.5 px-4 text-sm font-body bg-transparent text-white border border-white/10" placeholder="you@email.com">
+        </div>
+        <div>
+         <label for="cf-subject" class="block font-body text-sm text-white/70 mb-1.5">Subject</label><select id="cf-subject" class="w-full glass rounded-xl py-2.5 px-4 text-sm font-body bg-transparent text-white border border-white/10" style="background:rgba(255,255,255,0.05)"><option value="general">General Inquiry</option><option value="support">Technical Support</option><option value="billing">Billing</option><option value="partnership">Partnership</option></select>
+        </div>
+        <div>
+         <label for="cf-msg" class="block font-body text-sm text-white/70 mb-1.5">Message</label><textarea id="cf-msg" rows="4" required class="w-full glass rounded-xl py-2.5 px-4 text-sm font-body bg-transparent text-white border border-white/10 resize-none" placeholder="How can we help?"></textarea>
+        </div><button type="submit" class="btn-primary w-full py-3 rounded-xl text-sm font-medium"><span>Send Message</span></button>
+        <p id="contact-success" class="hidden text-green-400 text-sm font-body text-center flex items-center justify-center gap-2"><i data-lucide="check-circle" class="w-4 h-4"></i> Message sent successfully!</p>
+       </form>
+      </div>
+     </div>
+    </section>
+   </div><!-- AUTH PAGE -->
+   <div id="page-auth" class="page w-full">
+    <section class="pt-28 pb-20 relative min-h-[600px] flex items-center">
+     <div class="orb orb-1"></div>
+     <div class="orb orb-2"></div>
+     <div class="max-w-md mx-auto px-4 sm:px-6 w-full relative z-10">
+      <div class="glass-strong rounded-3xl p-8 md:p-10">
+       <div class="text-center mb-8">
+        <div class="w-12 h-12 rounded-xl btn-primary flex items-center justify-center mx-auto mb-4">
+         <i data-lucide="heart-pulse" class="w-7 h-7 text-white"></i>
+        </div>
+        <h2 class="font-heading font-bold text-2xl mb-1" id="auth-title">Welcome Back</h2>
+        <p class="font-body text-white/50 text-sm" id="auth-subtitle">Sign in to continue your wellness journey</p>
+       </div>
+       <div class="flex glass rounded-full p-1 mb-8"><button class="tab-btn active flex-1 text-center" id="auth-signin-tab" onclick="switchAuthTab('signin')">Sign In</button> <button class="tab-btn flex-1 text-center" id="auth-signup-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+       </div>
+       <form id="auth-form" onsubmit="handleAuth(event)" class="space-y-4">
+        <div id="auth-name-field" class="hidden">
+         <label for="auth-name" class="block font-body text-sm text-white/70 mb-1.5">Full Name</label><input id="auth-name" type="text" class="w-full glass rounded-xl py-2.5 px-4 text-sm font-body bg-transparent text-white border border-white/10" placeholder="John Doe">
+        </div>
+        <div>
+         <label for="auth-email" class="block font-body text-sm text-white/70 mb-1.5">Email</label><input id="auth-email" type="email" required class="w-full glass rounded-xl py-2.5 px-4 text-sm font-body bg-transparent text-white border border-white/10" placeholder="you@email.com">
+        </div>
+        <div>
+         <label for="auth-pass" class="block font-body text-sm text-white/70 mb-1.5">Password</label><input id="auth-pass" type="password" required minlength="6" class="w-full glass rounded-xl py-2.5 px-4 text-sm font-body bg-transparent text-white border border-white/10" placeholder="••••••••">
+        </div>
+        <div id="auth-confirm-field" class="hidden">
+         <label for="auth-confirm" class="block font-body text-sm text-white/70 mb-1.5">Confirm Password</label><input id="auth-confirm" type="password" class="w-full glass rounded-xl py-2.5 px-4 text-sm font-body bg-transparent text-white border border-white/10" placeholder="••••••••">
+        </div>
+        <p id="auth-error" class="hidden text-red-400 text-xs font-body"></p><button type="submit" class="btn-primary w-full py-3 rounded-xl text-sm font-medium"><span id="auth-btn-text">Sign In</span></button>
+       </form>
+       <p id="auth-success" class="hidden text-green-400 text-sm font-body text-center mt-4 flex items-center justify-center gap-2"><i data-lucide="check-circle" class="w-4 h-4"></i> <span id="auth-success-text"></span></p>
+      </div>
+     </div>
+    </section>
+   </div><!-- EVENT DETAIL PAGE -->
+   <div id="page-event-detail" class="page w-full">
+    <section class="pt-28 pb-20 relative">
+     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><button onclick="navigate('events')" class="flex items-center gap-2 text-indigo-400 hover:text-indigo-300 mb-8 font-body text-sm"><i data-lucide="arrow-left" class="w-4 h-4"></i>Back to Events</button>
+      <div class="glass-card rounded-2xl overflow-hidden mb-8">
+       <div id="event-detail-emoji" class="h-64 bg-gradient-to-br from-indigo-500/20 via-purple-500/20 to-pink-500/20 flex items-center justify-center text-7xl"></div>
+       <div class="p-10">
+        <div class="flex items-center gap-3 mb-4">
+         <span id="event-detail-type" class="glass rounded-full px-4 py-1.5 text-xs font-body text-indigo-300"></span><span id="event-detail-spots" class="text-sm text-white/30 font-body"></span>
+        </div>
+        <h1 id="event-detail-title" class="font-heading font-bold text-4xl mb-4"></h1>
+        <p id="event-detail-desc" class="font-body text-lg text-white/60 mb-8 leading-relaxed"></p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+         <div class="glass rounded-xl p-4">
+          <div class="font-body text-xs text-white/40 mb-1">
+           Date
+          </div>
+          <div id="event-detail-date" class="font-heading font-semibold"></div>
+         </div>
+         <div class="glass rounded-xl p-4">
+          <div class="font-body text-xs text-white/40 mb-1">
+           Time
+          </div>
+          <div id="event-detail-time" class="font-heading font-semibold"></div>
+         </div>
+         <div class="glass rounded-xl p-4">
+          <div class="font-body text-xs text-white/40 mb-1">
+           Instructor
+          </div>
+          <div id="event-detail-instructor" class="font-heading font-semibold"></div>
+         </div>
+         <div class="glass rounded-xl p-4">
+          <div class="font-body text-xs text-white/40 mb-1">
+           Spots Left
+          </div>
+          <div id="event-detail-spots-count" class="font-heading font-semibold"></div>
+         </div>
+        </div>
+        <div id="event-detail-full" class="mb-8"></div><button onclick="showToast('Successfully registered for this event!')" class="btn-primary px-8 py-4 rounded-full text-base font-medium"><span>Register Now</span></button>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- LOCATION DETAIL PAGE -->
+   <div id="page-location-detail" class="page w-full">
+    <section class="pt-28 pb-20 relative">
+     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><button onclick="navigate('locations')" class="flex items-center gap-2 text-indigo-400 hover:text-indigo-300 mb-8 font-body text-sm"><i data-lucide="arrow-left" class="w-4 h-4"></i>Back to Studios</button>
+      <div class="glass-card rounded-2xl overflow-hidden mb-8">
+       <div id="location-detail-emoji" class="h-64 bg-gradient-to-br from-purple-500/15 to-indigo-500/15 flex items-center justify-center text-7xl"></div>
+       <div class="p-10">
+        <div class="flex items-center justify-between mb-6">
+         <div>
+          <h1 id="location-detail-name" class="font-heading font-bold text-4xl mb-2"></h1>
+          <p id="location-detail-address" class="font-body text-white/50 flex items-center gap-2"></p>
+         </div>
+         <div class="text-right">
+          <div class="text-4xl text-amber-400 font-heading font-bold" id="location-detail-rating"></div>
+          <div class="font-body text-xs text-white/40">
+           Guest Rating
+          </div>
+         </div>
+        </div>
+        <p id="location-detail-desc" class="font-body text-lg text-white/60 mb-8 leading-relaxed"></p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+         <div class="glass rounded-xl p-6">
+          <div class="font-body text-xs text-white/40 mb-2 uppercase">
+           Weekly Classes
+          </div>
+          <div id="location-detail-classes" class="font-heading font-bold text-3xl"></div>
+         </div>
+         <div class="glass rounded-xl p-6">
+          <div class="font-body text-xs text-white/40 mb-2 uppercase">
+           Operating Hours
+          </div>
+          <div class="font-heading font-semibold">
+           6 AM - 10 PM
+          </div>
+         </div>
+         <div class="glass rounded-xl p-6">
+          <div class="font-body text-xs text-white/40 mb-2 uppercase">
+           Members
+          </div>
+          <div class="font-heading font-bold text-3xl">
+           2,450+
+          </div>
+         </div>
+        </div>
+        <div>
+         <h3 class="font-heading font-semibold text-xl mb-4">Premium Amenities</h3>
+         <div id="location-detail-amenities" class="grid grid-cols-2 md:grid-cols-3 gap-3"></div>
+        </div>
+        <div class="mt-10 flex gap-4"><button onclick="showToast('Tour scheduled! Check your email for confirmation.')" class="btn-primary px-8 py-4 rounded-full text-base font-medium flex-1"><span>Schedule Tour</span></button> <button onclick="showToast('Membership information sent to your email!')" class="btn-secondary px-8 py-4 rounded-full text-base font-medium flex-1"><span>Get Membership Info</span></button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div>
+   <footer class="border-t border-white/10 py-12 w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+      <div>
+       <h4 class="font-heading font-semibold text-sm mb-4">Product</h4>
+       <div class="space-y-2">
+        <a href="#" onclick="navigate('features');return false" class="block font-body text-xs text-white/40 hover:text-white/70 transition">Features</a><a href="#" onclick="navigate('pricing');return false" class="block font-body text-xs text-white/40 hover:text-white/70 transition">Pricing</a><a href="#" onclick="navigate('nutrition');return false" class="block font-body text-xs text-white/40 hover:text-white/70 transition">Nutrition</a>
+       </div>
+      </div>
+      <div>
+       <h4 class="font-heading font-semibold text-sm mb-4">Community</h4>
+       <div class="space-y-2">
+        <a href="#" onclick="navigate('events');return false" class="block font-body text-xs text-white/40 hover:text-white/70 transition">Events</a><a href="#" onclick="navigate('locations');return false" class="block font-body text-xs text-white/40 hover:text-white/70 transition">Studios</a><a href="#" class="block font-body text-xs text-white/40 hover:text-white/70 transition">Blog</a>
+       </div>
+      </div>
+      <div>
+       <h4 class="font-heading font-semibold text-sm mb-4">Support</h4>
+       <div class="space-y-2">
+        <a href="#" onclick="navigate('support');return false" class="block font-body text-xs text-white/40 hover:text-white/70 transition">Help Center</a><a href="#" onclick="navigate('contact');return false" class="block font-body text-xs text-white/40 hover:text-white/70 transition">Contact</a><a href="#" class="block font-body text-xs text-white/40 hover:text-white/70 transition">Privacy</a>
+       </div>
+      </div>
+      <div>
+       <h4 class="font-heading font-semibold text-sm mb-4">Connect</h4>
+       <div class="flex gap-3">
+        <a href="#" class="w-8 h-8 glass rounded-lg flex items-center justify-center hover:bg-white/10 transition"><i data-lucide="twitter" class="w-4 h-4 text-white/50"></i></a><a href="#" class="w-8 h-8 glass rounded-lg flex items-center justify-center hover:bg-white/10 transition"><i data-lucide="instagram" class="w-4 h-4 text-white/50"></i></a><a href="#" class="w-8 h-8 glass rounded-lg flex items-center justify-center hover:bg-white/10 transition"><i data-lucide="linkedin" class="w-4 h-4 text-white/50"></i></a>
+       </div>
+      </div>
+     </div>
+     <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-2">
+       <div class="w-6 h-6 rounded btn-primary flex items-center justify-center">
+        <i data-lucide="heart-pulse" class="w-3.5 h-3.5 text-white"></i>
+       </div><span class="font-heading font-semibold text-sm" id="footer-title">WellnessFlow</span>
+      </div>
+      <p class="font-body text-xs text-white/30">© 2025 WellnessFlow. All rights reserved.</p>
+     </div>
+    </div>
+   </footer>
+   <script>
+// ===== DATA =====
+const features = [
+  {icon:'brain',title:'AI Health Coach',desc:'Personalized recommendations powered by machine learning that adapt to your lifestyle.',color:'indigo',detail:'Our AI analyzes 50+ health metrics including sleep patterns, activity levels, nutrition intake, and stress indicators to create a dynamic wellness plan that evolves with you.'},
+  {icon:'utensils',title:'Smart Nutrition',desc:'AI-generated meal plans tailored to your dietary needs and preferences.',color:'green',detail:'Get macro-balanced meal plans with recipes, grocery lists, and calorie tracking. Supports 20+ dietary preferences including keto, vegan, paleo, and allergy-specific plans.'},
+  {icon:'activity',title:'Fitness Tracking',desc:'Track workouts, set goals, and receive AI-optimized exercise routines.',color:'purple',detail:'Sync with 100+ fitness devices. AI detects your fitness level and progressively adjusts intensity. Includes 500+ guided workout videos.'},
+  {icon:'moon',title:'Sleep Analysis',desc:'Monitor sleep patterns and get recommendations for better rest.',color:'blue',detail:'Advanced sleep staging analysis tracks REM, deep, and light sleep cycles. Get personalized wind-down routines and optimal bedtime suggestions.'},
+  {icon:'heart',title:'Meditation Hub',desc:'Guided meditations and breathing exercises for mental clarity.',color:'pink',detail:'1000+ guided sessions from 5-minute quickies to 60-minute deep dives. Categories include stress relief, focus, sleep, anxiety, and self-compassion.'},
+  {icon:'users',title:'Community',desc:'Connect with like-minded wellness enthusiasts worldwide.',color:'amber',detail:'Join challenges, share progress, find accountability partners, and participate in live group sessions with certified wellness coaches.'},
+  {icon:'shield',title:'Health Insights',desc:'Comprehensive health analytics with actionable insights.',color:'teal',detail:'Weekly and monthly health reports with trend analysis. Early warning system detects negative patterns before they become problems.'},
+  {icon:'zap',title:'Smart Reminders',desc:'AI-timed reminders for hydration, movement, and mindfulness.',color:'yellow',detail:'Context-aware notifications that learn your schedule. Reminds you to hydrate, stretch, meditate, and take breaks at optimal times.'},
+  {icon:'target',title:'Goal Setting',desc:'Set, track, and achieve wellness goals with AI guidance.',color:'red',detail:'SMART goal framework with milestone tracking. AI breaks big goals into daily micro-habits and celebrates your progress.'}
+];
+
+const testimonials = [
+  {name:'Sarah Chen',role:'Yoga Instructor',text:'WellnessFlow transformed how I approach holistic health. The AI recommendations are incredibly accurate.',avatar:'🧘‍♀️'},
+  {name:'Marcus Johnson',role:'Marathon Runner',text:'The fitness tracking and nutrition plans helped me shave 20 minutes off my marathon time.',avatar:'🏃‍♂️'},
+  {name:'Dr. Amira Patel',role:'Nutritionist',text:"I recommend WellnessFlow to all my clients. The AI nutrition engine is remarkably sophisticated.",avatar:'👩‍⚕️'}
+];
+
+const pricingPlans = [
+  {name:'Starter',monthly:0,annual:0,desc:'Perfect for getting started',features:['Basic AI recommendations','5 guided meditations/month','Community access','Basic sleep tracking','Email support'],cta:'Get Started Free'},
+  {name:'Pro',monthly:19,annual:15,desc:'For serious wellness enthusiasts',popular:true,features:['Advanced AI coaching','Unlimited meditations','Custom meal plans','Advanced sleep analysis','Fitness tracking','Priority support','Weekly health reports'],cta:'Start Free Trial'},
+  {name:'Enterprise',monthly:49,annual:39,desc:'For teams and organizations',features:['Everything in Pro','Team dashboards','Dedicated account manager','API access','Custom integrations','On-site wellness events','White-label options'],cta:'Contact Sales'}
+];
+
+const comparisonFeatures = [
+  {name:'AI Health Coaching',starter:'Basic',pro:'Advanced',enterprise:'Custom'},
+  {name:'Guided Meditations',starter:'5/mo',pro:'Unlimited',enterprise:'Unlimited'},
+  {name:'Meal Plans',starter:'—',pro:'✓',enterprise:'✓'},
+  {name:'Sleep Analysis',starter:'Basic',pro:'Advanced',enterprise:'Advanced'},
+  {name:'Fitness Tracking',starter:'—',pro:'✓',enterprise:'✓'},
+  {name:'Community Access',starter:'✓',pro:'✓',enterprise:'✓'},
+  {name:'Health Reports',starter:'—',pro:'Weekly',enterprise:'Daily'},
+  {name:'Team Dashboard',starter:'—',pro:'—',enterprise:'✓'},
+  {name:'API Access',starter:'—',pro:'—',enterprise:'✓'},
+  {name:'Support',starter:'Email',pro:'Priority',enterprise:'Dedicated'}
+];
+
+const events = [
+  {title:'Morning Flow Yoga',date:'Apr 30, 2026',time:'7:00 AM',type:'Yoga',instructor:'Maya Lin',spots:12,emoji:'🧘',desc:'Start your day with an energizing vinyasa flow suitable for all levels.',details:'A 60-minute energizing vinyasa flow that builds heat and strength. Perfect for beginners to intermediate practitioners. Class includes pranayama breathing and a guided savasana.'},
+  {title:'Nutrition Masterclass',date:'Apr 30, 2026',time:'2:00 PM',type:'Nutrition',instructor:'Dr. James Park',spots:30,emoji:'🥗',desc:'Learn the science of macro balancing and meal prepping for optimal health.',details:'Deep dive into macronutrient science, meal timing for optimal energy, and hands-on meal prep demonstration. Dr. Park shares his proprietary nutrition formula used by Olympic athletes.'},
+  {title:'Mindfulness Retreat',date:'Apr 30, 2026',time:'10:00 AM',type:'Meditation',instructor:'Ava Sharma',spots:8,emoji:'🧠',desc:'A half-day guided mindfulness retreat with journaling and breathwork.',details:'A comprehensive 4-hour retreat including guided meditation, breathwork techniques, journaling workshops, and tea ceremony. Limited to 8 participants for intimate experience.'},
+  {title:'HIIT & Recovery',date:'Apr 30, 2026',time:'6:00 PM',type:'Fitness',instructor:'Chris Blake',spots:20,emoji:'💪',desc:'High-intensity interval training followed by guided recovery stretches.',details:'45 minutes of intense HIIT followed by 30 minutes of deep stretching and myofascial release. Learn recovery protocols used by professional athletes.'},
+  {title:'Sleep Optimization',date:'Apr 30, 2026',time:'8:00 PM',type:'Wellness',instructor:'Dr. Noor Ali',spots:50,emoji:'🌙',desc:'Evidence-based strategies to improve your sleep quality tonight.',details:'Interactive workshop on sleep science, circadian rhythms, and practical techniques to implement immediately. Includes sleep mask and chamomile tea.'},
+  {title:'Breathwork Journey',date:'Apr 30, 2026',time:'9:00 AM',type:'Meditation',instructor:'Leo Rivera',spots:15,emoji:'🌬️',desc:'Explore transformative breathing techniques from Wim Hof to Box Breathing.',details:'Learn 7 powerful breathing techniques including Wim Hof method, 4-7-8 breathing, and holotropic breathwork. Experience the physiological benefits with guided practice.'}
+];
+
+const nutritionPlans = [
+  {name:'Clean Eating',emoji:'🥑',desc:'Whole foods focused plan emphasizing vegetables, lean proteins, and healthy fats.',calories:'1800-2200',meals:4},
+  {name:'Performance Fuel',emoji:'⚡',desc:'High-protein plan optimized for athletic performance and muscle recovery.',calories:'2200-2800',meals:5},
+  {name:'Mindful Balance',emoji:'🧘',desc:'Anti-inflammatory diet focused on gut health and mental clarity.',calories:'1600-2000',meals:3}
+];
+
+const recipes = [
+  {name:'Açaí Power Bowl',emoji:'🫐',time:'10 min',cal:320,tags:['Vegan','High Fiber']},
+  {name:'Grilled Salmon Plate',emoji:'🐟',time:'25 min',cal:480,tags:['High Protein','Omega-3']},
+  {name:'Quinoa Buddha Bowl',emoji:'🥙',time:'20 min',cal:410,tags:['Vegan','Complete Protein']},
+  {name:'Green Goddess Smoothie',emoji:'🥤',time:'5 min',cal:220,tags:['Raw','Detox']}
+];
+
+const locations = [
+  {name:'London Central',address:'10 Harmony Lane, Shoreditch, London',emoji:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',classes:45,rating:4.9,amenities:['Hot Yoga Studio','Cold Plunge','Sauna','Juice Bar'],desc:'Our flagship London studio in the heart of trendy Shoreditch with state-of-the-art facilities and expert trainers.'},
+  {name:'Manchester Hub',address:'456 Mindful St, Northern Quarter',emoji:'🏭',classes:38,rating:4.8,amenities:['Rooftop Meditation','Pilates Studio','Recovery Lounge','Café'],desc:'Manchester\'s premier wellness destination featuring cutting-edge technology and a vibrant community atmosphere.'},
+  {name:'Edinburgh Retreat',address:'789 Serenity Lane, New Town',emoji:'🏰',classes:32,rating:4.9,amenities:['Outdoor Yoga Deck','Float Tanks','Infrared Sauna','Smoothie Bar'],desc:'Nestled in historic New Town with stunning views and traditional Scottish wellness practices integrated with modern techniques.'},
+  {name:'Bristol Wellness',address:'321 Health Avenue, Clifton',emoji:'🌳',classes:40,rating:4.7,amenities:['Breathwork Room','Cryotherapy','Tea Lounge','Sound Bath'],desc:'Eco-friendly studio in leafy Clifton with sustainable practices and a holistic wellness approach.'},
+  {name:'Birmingham Studio',address:'654 Vitality Road, Jewellery Quarter',emoji:'✨',classes:35,rating:4.8,amenities:['Onsen-style Bath','Zen Garden','Matcha Bar','Shiatsu Room'],desc:'Contemporary wellness centre offering traditional and modern healing practices in Birmingham\'s creative quarter.'},
+  {name:'Leeds Fitness Hub',address:'987 Wellness Street, City Centre',emoji:'💪',classes:42,rating:4.9,amenities:['Olympic Pool','Recovery Wing','Organic Café','Meditation Hall'],desc:'State-of-the-art facility combining fitness excellence with holistic wellness in Leeds city centre.'}
+];
+
+const helpCategories = [
+  {icon:'book-open',title:'Getting Started',count:12,color:'indigo'},
+  {icon:'credit-card',title:'Billing',count:8,color:'purple'},
+  {icon:'settings',title:'Account',count:15,color:'pink'},
+  {icon:'smartphone',title:'App & Devices',count:10,color:'blue'}
+];
+
+const faqs = [
+  {q:'How does the AI personalization work?',a:'Our AI analyzes your health data, preferences, activity patterns, and goals to create a unique wellness profile. It continuously learns from your interactions and adjusts recommendations in real-time.'},
+  {q:'Can I cancel my subscription anytime?',a:'Yes! You can cancel your subscription at any time from your account settings. There are no cancellation fees, and you\'ll retain access until the end of your billing period.'},
+  {q:'Is my health data secure?',a:'Absolutely. We use bank-level AES-256 encryption, comply with HIPAA and GDPR standards, and never sell your personal data. You can export or delete your data at any time.'},
+  {q:'What devices are supported?',a:'WellnessFlow works on iOS, Android, web browsers, Apple Watch, Fitbit, Garmin, and 100+ other fitness devices through our open API.'},
+  {q:'Do I need any equipment?',a:'No equipment is required for most features. Our AI adapts workout plans based on what you have available — from bodyweight-only routines to full gym setups.'},
+  {q:'Can I share my plan with family?',a:'Pro users can share meal plans and workout routines. Enterprise plans include family dashboards with up to 6 member profiles under one account.'}
+];
+
+// ===== RENDER FUNCTIONS =====
+const colorMap = {indigo:'indigo-400',green:'green-400',purple:'purple-400',blue:'blue-400',pink:'pink-400',amber:'amber-400',teal:'teal-400',yellow:'yellow-400',red:'red-400'};
+const bgMap = {indigo:'indigo-500/20',green:'green-500/20',purple:'purple-500/20',blue:'blue-500/20',pink:'pink-500/20',amber:'amber-500/20',teal:'teal-500/20',yellow:'yellow-500/20',red:'red-500/20'};
+
+function renderFeatureCard(f,i){
+  return `<div class="glass-card rounded-2xl p-6 anim-fade-up delay-${(i%6)+1}"><div class="w-12 h-12 rounded-xl bg-${bgMap[f.color]} flex items-center justify-center mb-4"><i data-lucide="${f.icon}" class="w-6 h-6 text-${colorMap[f.color]}"></i></div><h3 class="font-heading font-semibold text-base mb-2">${f.title}</h3><p class="font-body text-sm text-white/50 leading-relaxed">${f.desc}</p></div>`;
+}
+
+function renderHomeFeaturesGrid(){
+  document.getElementById('home-features-grid').innerHTML = features.slice(0,6).map((f,i)=>renderFeatureCard(f,i)).join('');
+}
+
+function renderFullFeaturesGrid(){
+  document.getElementById('features-full-grid').innerHTML = features.map((f,i)=>renderFeatureCard(f,i)).join('');
+  // Detail sections
+  document.getElementById('feature-details').innerHTML = features.map((f,i)=>`
+    <div class="flex flex-col ${i%2?'md:flex-row-reverse':'md:flex-row'} gap-10 items-center">
+      <div class="flex-1"><div class="w-full aspect-video glass-card rounded-2xl flex items-center justify-center text-6xl anim-glow">${['🧠','🥗','🏋️','😴','🧘','👥','📊','⚡','🎯'][i]}</div></div>
+      <div class="flex-1"><span class="inline-block glass rounded-full px-3 py-1 text-xs font-body text-${colorMap[f.color]} mb-3">${f.title}</span><h3 class="font-heading font-bold text-2xl mb-4">${f.title}</h3><p class="font-body text-white/50 text-sm leading-relaxed mb-4">${f.detail}</p><button onclick="navigate('auth')" class="btn-secondary px-5 py-2 rounded-full text-sm inline-flex items-center gap-2">Try It Free <i data-lucide="arrow-right" class="w-4 h-4"></i></button></div>
+    </div>`).join('');
+}
+
+function renderTestimonials(){
+  document.getElementById('testimonials-grid').innerHTML = testimonials.map((t,i)=>`
+    <div class="glass-card rounded-2xl p-6 anim-fade-up delay-${i+1}"><div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-lg">${t.avatar}</div><div><h4 class="font-heading font-semibold text-sm">${t.name}</h4><p class="font-body text-xs text-white/40">${t.role}</p></div></div><p class="font-body text-sm text-white/60 leading-relaxed">"${t.text}"</p><div class="flex gap-0.5 mt-3">${'★'.repeat(5).split('').map(()=>'<span class="text-amber-400 text-xs">★</span>').join('')}</div></div>`).join('');
+}
+
+let billing='monthly';
+function toggleBilling(btn,type){
+  billing=type;
+  document.querySelectorAll('#page-pricing .tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPricing();
+}
+
+function renderPricing(){
+  document.getElementById('pricing-cards').innerHTML = pricingPlans.map((p,i)=>{
+    const price=billing==='monthly'?p.monthly:p.annual;
+    const pop=p.popular?'pricing-popular':'';
+    return `<div class="pricing-card glass-card rounded-2xl p-8 ${pop} flex flex-col">
+      ${p.popular?'<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white text-xs font-semibold px-4 py-1 rounded-full">Most Popular</div>':''}
+      <h3 class="font-heading font-bold text-xl mb-1">${p.name}</h3>
+      <p class="font-body text-xs text-white/40 mb-4">${p.desc}</p>
+      <div class="mb-6"><span class="font-heading font-bold text-4xl">$${price}</span><span class="font-body text-white/40 text-sm">/mo</span></div>
+      <ul class="space-y-3 mb-8 flex-1">${p.features.map(f=>`<li class="flex items-center gap-2 text-sm font-body text-white/60"><i data-lucide="check" class="w-4 h-4 text-green-400 flex-shrink-0"></i>${f}</li>`).join('')}</ul>
+      <button onclick="navigate('auth')" class="${p.popular?'btn-primary':'btn-secondary'} w-full py-3 rounded-xl text-sm font-medium">${p.popular?`<span>${p.cta}</span>`:p.cta}</button>
+    </div>`;
+  }).join('');
+
+  // Comparison table
+  document.getElementById('comparison-table').innerHTML = `<table class="w-full text-sm"><thead><tr class="border-b border-white/10"><th class="text-left p-4 font-heading font-semibold text-white/70">Feature</th><th class="p-4 font-heading font-semibold text-white/70 text-center">Starter</th><th class="p-4 font-heading font-semibold text-center"><span class="gradient-text">Pro</span></th><th class="p-4 font-heading font-semibold text-white/70 text-center">Enterprise</th></tr></thead><tbody>${comparisonFeatures.map(f=>`<tr class="border-b border-white/5 hover:bg-white/[0.02] transition"><td class="p-4 font-body text-white/60">${f.name}</td><td class="p-4 text-center font-body text-white/40">${f.starter}</td><td class="p-4 text-center font-body text-white/70">${f.pro}</td><td class="p-4 text-center font-body text-white/70">${f.enterprise}</td></tr>`).join('')}</tbody></table>`;
+  lucide.createIcons();
+}
+
+let eventFilter='All';
+function renderEvents(){
+  const types=['All',...new Set(events.map(e=>e.type))];
+  document.getElementById('event-filters').innerHTML = types.map(t=>`<button class="tab-btn ${t===eventFilter?'active':''}" onclick="eventFilter='${t}';renderEvents()">${t}</button>`).join('');
+  const filtered=eventFilter==='All'?events:events.filter(e=>e.type===eventFilter);
+  document.getElementById('events-grid').innerHTML = filtered.map((e,i)=>`
+    <div class="glass-card rounded-2xl overflow-hidden anim-fade-up delay-${(i%3)+1} cursor-pointer" onclick="showEventDetail('${e.title}')">
+      <div class="h-36 bg-gradient-to-br from-indigo-500/20 via-purple-500/20 to-pink-500/20 flex items-center justify-center text-5xl">${e.emoji}</div>
+      <div class="p-6">
+        <div class="flex items-center gap-2 mb-3"><span class="glass rounded-full px-2.5 py-0.5 text-xs font-body text-indigo-300">${e.type}</span><span class="text-xs text-white/30 font-body">${e.spots} spots left</span></div>
+        <h3 class="font-heading font-semibold text-base mb-1">${e.title}</h3>
+        <p class="font-body text-xs text-white/40 mb-3">${e.desc}</p>
+        <div class="flex items-center gap-4 text-xs text-white/40 font-body mb-4"><span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i>${e.date}</span><span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i>${e.time}</span></div>
+        <div class="flex items-center justify-between"><span class="font-body text-xs text-white/50">with ${e.instructor}</span><button onclick="event.stopPropagation();showToast('Registered for ${e.title}!')" class="btn-primary px-4 py-2 rounded-full text-xs"><span>Register</span></button></div>
+      </div>
+    </div>`).join('');
+  lucide.createIcons();
+}
+
+function showEventDetail(title){
+  const event=events.find(e=>e.title===title);
+  if(!event)return;
+  document.getElementById('event-detail-emoji').textContent=event.emoji;
+  document.getElementById('event-detail-title').textContent=event.title;
+  document.getElementById('event-detail-type').textContent=event.type;
+  document.getElementById('event-detail-desc').textContent=event.desc;
+  document.getElementById('event-detail-date').textContent=event.date;
+  document.getElementById('event-detail-time').textContent=event.time;
+  document.getElementById('event-detail-instructor').textContent=event.instructor;
+  document.getElementById('event-detail-spots').textContent=`${event.spots} spots available`;
+  document.getElementById('event-detail-spots-count').textContent=event.spots;
+  document.getElementById('event-detail-full').innerHTML=`<h3 class="font-heading font-semibold text-xl mb-4">About This Event</h3><p class="font-body text-white/60 leading-relaxed">${event.details}</p>`;
+  navigate('event-detail');
+  lucide.createIcons();
+}
+
+function renderNutrition(){
+  document.getElementById('nutrition-plans').innerHTML = nutritionPlans.map((p,i)=>`
+    <div class="glass-card rounded-2xl p-8 text-center anim-fade-up delay-${i+1}">
+      <div class="text-5xl mb-4">${p.emoji}</div>
+      <h3 class="font-heading font-semibold text-lg mb-2">${p.name}</h3>
+      <p class="font-body text-sm text-white/50 mb-4">${p.desc}</p>
+      <div class="flex justify-center gap-4 text-xs text-white/40 font-body"><span>${p.calories} cal/day</span><span>${p.meals} meals/day</span></div>
+      <button onclick="navigate('auth')" class="btn-secondary px-5 py-2 rounded-full text-xs mt-5 inline-flex items-center gap-2">Start Plan <i data-lucide="arrow-right" class="w-3 h-3"></i></button>
+    </div>`).join('');
+  document.getElementById('recipes-grid').innerHTML = recipes.map((r,i)=>`
+    <div class="glass-card rounded-2xl overflow-hidden anim-fade-up delay-${i+1}">
+      <div class="h-32 bg-gradient-to-br from-green-500/10 to-emerald-500/10 flex items-center justify-center text-4xl">${r.emoji}</div>
+      <div class="p-5"><h4 class="font-heading font-semibold text-sm mb-2">${r.name}</h4><div class="flex items-center gap-3 text-xs text-white/40 font-body mb-3"><span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i>${r.time}</span><span>${r.cal} cal</span></div><div class="flex flex-wrap gap-1">${r.tags.map(t=>`<span class="glass rounded-full px-2 py-0.5 text-[10px] text-white/50 font-body">${t}</span>`).join('')}</div></div>
+    </div>`).join('');
+  lucide.createIcons();
+}
+
+function renderLocations(){
+  document.getElementById('locations-grid').innerHTML = locations.map((l,i)=>`
+    <div class="glass-card rounded-2xl overflow-hidden anim-fade-up delay-${(i%3)+1} cursor-pointer" onclick="showLocationDetail('${l.name}')">
+      <div class="h-40 bg-gradient-to-br from-purple-500/15 to-indigo-500/15 flex items-center justify-center text-5xl">${l.emoji}</div>
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-2"><h3 class="font-heading font-semibold text-lg">${l.name}</h3><span class="text-xs text-amber-400 font-body">★ ${l.rating}</span></div>
+        <p class="font-body text-xs text-white/40 mb-3 flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i>${l.address}</p>
+        <p class="font-body text-xs text-white/50 mb-4">${l.classes} weekly classes</p>
+        <div class="flex flex-wrap gap-1.5">${l.amenities.map(a=>`<span class="glass rounded-full px-2.5 py-1 text-[10px] text-white/50 font-body">${a}</span>`).join('')}</div>
+        <button onclick="event.stopPropagation();showToast('Viewing ${l.name} studio details')" class="btn-secondary w-full py-2.5 rounded-xl text-xs mt-5 flex items-center justify-center gap-2"><i data-lucide="map-pin" class="w-3 h-3"></i>View Studio</button>
+      </div>
+    </div>`).join('');
+  lucide.createIcons();
+}
+
+function showLocationDetail(name){
+  const location=locations.find(l=>l.name===name);
+  if(!location)return;
+  document.getElementById('location-detail-emoji').textContent=location.emoji;
+  document.getElementById('location-detail-name').textContent=location.name;
+  document.getElementById('location-detail-address').innerHTML=`<i data-lucide="map-pin" class="w-4 h-4"></i>${location.address}`;
+  document.getElementById('location-detail-desc').textContent=location.desc;
+  document.getElementById('location-detail-rating').textContent=location.rating;
+  document.getElementById('location-detail-classes').textContent=location.classes;
+  document.getElementById('location-detail-amenities').innerHTML=location.amenities.map(a=>`<div class="glass rounded-xl p-4 flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i><span class="font-body text-sm">${a}</span></div>`).join('');
+  navigate('location-detail');
+  lucide.createIcons();
+}
+
+function renderHelpCategories(){
+  document.getElementById('help-categories').innerHTML = helpCategories.map((c,i)=>`
+    <div class="glass-card rounded-2xl p-5 text-center cursor-pointer anim-fade-up delay-${i+1}">
+      <div class="w-10 h-10 rounded-xl bg-${c.color}-500/20 flex items-center justify-center mx-auto mb-3"><i data-lucide="${c.icon}" class="w-5 h-5 text-${c.color}-400"></i></div>
+      <h4 class="font-heading font-semibold text-sm mb-1">${c.title}</h4>
+      <p class="font-body text-xs text-white/40">${c.count} articles</p>
+    </div>`).join('');
+}
+
+function renderFAQ(){
+  document.getElementById('faq-list').innerHTML = faqs.map((f,i)=>`
+    <div class="faq-item glass-card rounded-xl cursor-pointer" onclick="toggleFaq(this)">
+      <div class="flex items-center justify-between p-4">
+        <h4 class="font-heading font-medium text-sm pr-4">${f.q}</h4>
+        <i data-lucide="chevron-down" class="w-4 h-4 text-white/40 faq-chevron flex-shrink-0"></i>
+      </div>
+      <div class="faq-answer px-4 pb-0"><p class="font-body text-sm text-white/50 leading-relaxed pb-4">${f.a}</p></div>
+    </div>`).join('');
+}
+
+// ===== NAVIGATION =====
+let currentPage='home';
+function navigate(page){
+  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active')});
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>{l.classList.remove('active');if(l.dataset.page===page)l.classList.add('active')});
+  currentPage=page;
+  document.getElementById('app-body').scrollTop=0;
+  // Render page-specific content
+  if(page==='features')renderFullFeaturesGrid();
+  if(page==='pricing')renderPricing();
+  if(page==='events')renderEvents();
+  if(page==='nutrition')renderNutrition();
+  if(page==='locations')renderLocations();
+  if(page==='support'){renderHelpCategories();renderFAQ();}
+  setTimeout(()=>lucide.createIcons(),50);
+}
+
+// ===== MOBILE MENU =====
+function toggleMobile(){document.getElementById('mobile-menu').classList.toggle('hidden')}
+function closeMobile(){document.getElementById('mobile-menu').classList.add('hidden')}
+
+// ===== FAQ =====
+function toggleFaq(el){el.classList.toggle('open')}
+
+// ===== TOAST =====
+function showToast(msg){const t=document.getElementById('toast');document.getElementById('toast-msg').textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+
+// ===== AUTH =====
+let authMode='signin';
+function switchAuthTab(mode){
+  authMode=mode;
+  document.getElementById('auth-signin-tab').classList.toggle('active',mode==='signin');
+  document.getElementById('auth-signup-tab').classList.toggle('active',mode==='signup');
+  document.getElementById('auth-name-field').classList.toggle('hidden',mode==='signin');
+  document.getElementById('auth-confirm-field').classList.toggle('hidden',mode==='signin');
+  document.getElementById('auth-title').textContent=mode==='signin'?'Welcome Back':'Create Account';
+  document.getElementById('auth-subtitle').textContent=mode==='signin'?'Sign in to continue your wellness journey':'Start your wellness transformation today';
+  document.getElementById('auth-btn-text').textContent=mode==='signin'?'Sign In':'Create Account';
+  document.getElementById('auth-error').classList.add('hidden');
+  document.getElementById('auth-success').classList.add('hidden');
+  if(mode==='signup'){document.getElementById('auth-name').required=true;document.getElementById('auth-confirm').required=true}
+  else{document.getElementById('auth-name').required=false;document.getElementById('auth-confirm').required=false}
+}
+function handleAuth(e){
+  e.preventDefault();
+  const err=document.getElementById('auth-error');
+  const suc=document.getElementById('auth-success');
+  err.classList.add('hidden');suc.classList.add('hidden');
+  const email=document.getElementById('auth-email').value;
+  const pass=document.getElementById('auth-pass').value;
+  if(authMode==='signup'){
+    const name=document.getElementById('auth-name').value;
+    const confirm=document.getElementById('auth-confirm').value;
+    if(!name){err.textContent='Please enter your name';err.classList.remove('hidden');return}
+    if(pass!==confirm){err.textContent='Passwords do not match';err.classList.remove('hidden');return}
+  }
+  if(pass.length<6){err.textContent='Password must be at least 6 characters';err.classList.remove('hidden');return}
+  document.getElementById('auth-success-text').textContent=authMode==='signin'?'Signed in successfully!':'Account created successfully!';
+  suc.classList.remove('hidden');
+  lucide.createIcons();
+}
+
+// ===== CONTACT =====
+function handleContact(e){
+  e.preventDefault();
+  document.getElementById('contact-success').classList.remove('hidden');
+  e.target.reset();
+  lucide.createIcons();
+  showToast('Message sent successfully!');
+}
+
+// ===== NAVBAR SCROLL =====
+document.getElementById('app-body').addEventListener('scroll',function(){
+  const nav=document.getElementById('main-nav');
+  if(this.scrollTop>50){nav.style.background='rgba(26,16,64,0.85)';nav.style.backdropFilter='blur(20px)';nav.style.borderBottom='1px solid rgba(255,255,255,0.05)'}
+  else{nav.style.background='transparent';nav.style.backdropFilter='none';nav.style.borderBottom='none'}
+});
+
+// ===== INIT =====
+const defaultConfig={
+  site_title:'WellnessFlow',
+  hero_heading:'Your AI-Powered Wellness Journey',
+  hero_subheading:'Transform your health with personalized AI guidance, smart nutrition plans, guided meditation, and a supportive community.',
+  cta_primary:'Start Free Trial',
+  cta_secondary:'Watch Demo',
+  background_color:'#1a1040',
+  surface_color:'#2d1b69',
+  text_color:'#ffffff',
+  primary_action_color:'#6366f1',
+  secondary_action_color:'#a855f7',
+  font_family:'Space Grotesk',
+  font_size:16
+};
+
+function applyConfig(config){
+  const c=k=>config[k]||defaultConfig[k];
+  document.getElementById('nav-title').textContent=c('site_title');
+  document.getElementById('footer-title').textContent=c('site_title');
+  const heading=document.getElementById('hero-heading');
+  if(heading)heading.innerHTML=c('hero_heading').replace(/(Wellness Journey|$)/,'<br><span class="gradient-text">$1</span>');
+  document.getElementById('hero-sub').textContent=c('hero_subheading');
+  document.getElementById('cta-primary').textContent=c('cta_primary');
+  document.getElementById('cta-secondary').textContent=c('cta_secondary');
+
+  const font=c('font_family');
+  const bodyFont=c('font_family')==='Space Grotesk'?'Outfit':c('font_family');
+  document.querySelectorAll('.font-heading').forEach(el=>el.style.fontFamily=`${font}, sans-serif`);
+  document.querySelectorAll('.font-body').forEach(el=>el.style.fontFamily=`${bodyFont}, sans-serif`);
+
+  const size=c('font_size');
+  document.querySelectorAll('h1').forEach(el=>el.style.fontSize='');
+  document.querySelectorAll('h2').forEach(el=>el.style.fontSize='');
+  document.querySelectorAll('p,span,a,button,li,label,input,textarea,select').forEach(el=>{
+    if(!el.closest('style')&&!el.closest('script')){}
+  });
+
+  document.body.style.background=c('background_color');
+}
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange:async(config)=>applyConfig(config),
+  mapToCapabilities:(config)=>({
+    recolorables:[
+      {get:()=>config.background_color||defaultConfig.background_color,set:v=>{config.background_color=v;window.elementSdk.setConfig({background_color:v})}},
+      {get:()=>config.surface_color||defaultConfig.surface_color,set:v=>{config.surface_color=v;window.elementSdk.setConfig({surface_color:v})}},
+      {get:()=>config.text_color||defaultConfig.text_color,set:v=>{config.text_color=v;window.elementSdk.setConfig({text_color:v})}},
+      {get:()=>config.primary_action_color||defaultConfig.primary_action_color,set:v=>{config.primary_action_color=v;window.elementSdk.setConfig({primary_action_color:v})}},
+      {get:()=>config.secondary_action_color||defaultConfig.secondary_action_color,set:v=>{config.secondary_action_color=v;window.elementSdk.setConfig({secondary_action_color:v})}}
+    ],
+    borderables:[],
+    fontEditable:{get:()=>config.font_family||defaultConfig.font_family,set:v=>{config.font_family=v;window.elementSdk.setConfig({font_family:v})}},
+    fontSizeable:{get:()=>config.font_size||defaultConfig.font_size,set:v=>{config.font_size=v;window.elementSdk.setConfig({font_size:v})}}
+  }),
+  mapToEditPanelValues:(config)=>new Map([
+    ['site_title',config.site_title||defaultConfig.site_title],
+    ['hero_heading',config.hero_heading||defaultConfig.hero_heading],
+    ['hero_subheading',config.hero_subheading||defaultConfig.hero_subheading],
+    ['cta_primary',config.cta_primary||defaultConfig.cta_primary],
+    ['cta_secondary',config.cta_secondary||defaultConfig.cta_secondary]
+  ])
+});
+
+// Initial render
+renderHomeFeaturesGrid();
+renderTestimonials();
+applyConfig(defaultConfig);
+lucide.createIcons();
+</script>
+  </div>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ec3f7deb22599ca',t:'MTc3NjE4Mjg5Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

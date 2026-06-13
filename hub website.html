@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>People Community Hub - Connect &amp; Grow Together</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    * { box-sizing: border-box; }
+    .font-heading { font-family: 'Poppins', sans-serif; font-weight: 700; }
+    .font-body { font-family: 'Poppins', sans-serif; }
+    .font-mono { font-family: 'Space Mono', monospace; }
+    html { scroll-behavior: smooth; }
+    .app-shell::-webkit-scrollbar { width: 8px; }
+    .app-shell::-webkit-scrollbar-track { background: transparent; }
+    .app-shell::-webkit-scrollbar-thumb { background: #64748B; border-radius: 4px; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideInRight { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes pulse-glow { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.05); opacity: 0.9; } }
+    @keyframes shimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+    .anim-fade-up { animation: fadeInUp 0.6s ease both; }
+    .anim-fade-up-d1 { animation: fadeInUp 0.6s ease 0.1s both; }
+    .anim-fade-up-d2 { animation: fadeInUp 0.6s ease 0.2s both; }
+    .anim-fade-up-d3 { animation: fadeInUp 0.6s ease 0.3s both; }
+    .anim-fade-up-d4 { animation: fadeInUp 0.6s ease 0.4s both; }
+    .anim-fade-up-d5 { animation: fadeInUp 0.6s ease 0.5s both; }
+    .anim-fade-in { animation: fadeIn 0.5s ease both; }
+    .anim-slide-right { animation: slideInRight 0.6s ease both; }
+    .anim-pulse { animation: pulse-glow 2s ease-in-out infinite; }
+
+    .card-lift { transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .card-lift:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15); }
+
+    .gradient-primary { background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 50%, #FFA502 100%); }
+    .gradient-sunset { background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); }
+    .gradient-mint { background: linear-gradient(135deg, #00D2FC 0%, #3A7BD5 50%, #00D2FC 100%); }
+    .gradient-emerald { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+
+    .badge-premium { background: linear-gradient(135deg, #FFB84D 0%, #FF8C42 100%); }
+    .badge-elite { background: linear-gradient(135deg, #A855F7 0%, #EC4899 100%); }
+
+    .toast-enter { animation: fadeInUp 0.3s ease both; }
+    .btn-shimmer { background-size: 200% 200%; animation: shimmer 3s ease-in-out infinite; }
+    .price-tag { font-family: 'Space Mono', monospace; letter-spacing: 0.05em; }
+
+    .glass-effect { background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(99, 102, 241, 0.2); }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full font-body">
+  <div id="app-shell" class="app-shell w-full h-full overflow-auto" style="background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 50%, #F8FAFC 100%);">
+   <!-- NAVBAR -->
+   <header id="navbar" class="sticky top-0 z-50 backdrop-blur-md border-b" style="background: rgba(248, 250, 252, 0.95); border-color: rgba(255, 142, 83, 0.2);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+     <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl gradient-primary flex items-center justify-center"><i data-lucide="sparkles" style="color: white; width:20px; height:20px;"></i>
+      </div><span id="nav-title" class="font-heading text-xl font-bold" style="color: #FF8E53;">WellnessFlow Pro</span>
+     </div>
+     <nav class="hidden md:flex items-center gap-8 text-sm font-medium" style="color: #64748B;">
+      <a href="#about" class="hover:text-orange-500 transition-colors">About</a> <a href="#programs" class="hover:text-orange-500 transition-colors">Programs</a> <a href="#pricing" class="hover:text-orange-500 transition-colors">Pricing</a> <a href="#community" class="hover:text-orange-500 transition-colors">Community</a> <a href="#contact" class="hover:text-orange-500 transition-colors">Contact</a>
+     </nav><button id="auth-btn" onclick="openAuthModal()" class="px-5 py-2 rounded-lg text-sm font-semibold gradient-primary text-white">Sign In</button>
+    </div>
+   </header><!-- AUTH MODAL -->
+   <div id="auth-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4" style="background: rgba(0,0,0,0.6);">
+    <div class="w-full max-w-md rounded-2xl p-8 anim-fade-up glass-effect">
+     <div id="auth-login" class="space-y-4">
+      <div>
+       <h3 class="font-heading text-2xl font-bold mb-1" style="color: #0EA5E9;">Welcome Back</h3>
+       <p style="color: #94A3B8;">Sign in to your WellnessFlow account</p>
+      </div>
+      <div>
+       <label for="login-email" class="block text-sm font-medium mb-2" style="color: #475569;">Email</label> <input id="login-email" type="email" required class="w-full px-4 py-2.5 rounded-lg border text-sm outline-none focus:ring-2 focus:ring-orange-500" style="border-color: rgba(255, 142, 83, 0.3); background: #FFFFFF; color: #1E293B;">
+      </div>
+      <div>
+       <label for="login-pass" class="block text-sm font-medium mb-2" style="color: #475569;">Password</label> <input id="login-pass" type="password" required class="w-full px-4 py-2.5 rounded-lg border text-sm outline-none focus:ring-2 focus:ring-orange-500" style="border-color: rgba(255, 142, 83, 0.3); background: #FFFFFF; color: #1E293B;">
+      </div><button onclick="handleLogin()" class="w-full py-3 rounded-lg text-sm font-semibold gradient-primary text-white">Login</button>
+      <p class="text-center text-sm" style="color: #64748B;">Don't have an account? <button onclick="switchToSignup()" class="text-orange-500 hover:text-orange-600">Sign up</button></p>
+     </div>
+     <div id="auth-signup" class="hidden space-y-4">
+      <div>
+       <h3 class="font-heading text-2xl font-bold mb-1" style="color: #0EA5E9;">Create Account</h3>
+       <p style="color: #64748B;">Join thousands in our community</p>
+      </div>
+      <div>
+       <label for="signup-name" class="block text-sm font-medium mb-2" style="color: #475569;">Full Name</label> <input id="signup-name" type="text" required class="w-full px-4 py-2.5 rounded-lg border text-sm outline-none focus:ring-2 focus:ring-cyan-500" style="border-color: rgba(0, 210, 252, 0.3); background: #FFFFFF; color: #1E293B;" placeholder="Jane Doe">
+      </div>
+      <div>
+       <label for="signup-email" class="block text-sm font-medium mb-2" style="color: #475569;">Email</label> <input id="signup-email" type="email" required class="w-full px-4 py-2.5 rounded-lg border text-sm outline-none focus:ring-2 focus:ring-cyan-500" style="border-color: rgba(0, 210, 252, 0.3); background: #FFFFFF; color: #1E293B;">
+      </div>
+      <div>
+       <label for="signup-phone" class="block text-sm font-medium mb-2" style="color: #475569;">Phone (optional)</label> <input id="signup-phone" type="tel" class="w-full px-4 py-2.5 rounded-lg border text-sm outline-none focus:ring-2 focus:ring-cyan-500" style="border-color: rgba(0, 210, 252, 0.3); background: #FFFFFF; color: #1E293B;" placeholder="+44 7700 000000">
+      </div>
+      <div>
+       <label for="signup-pass" class="block text-sm font-medium mb-2" style="color: #475569;">Password</label> <input id="signup-pass" type="password" required class="w-full px-4 py-2.5 rounded-lg border text-sm outline-none focus:ring-2 focus:ring-cyan-500" style="border-color: rgba(0, 210, 252, 0.3); background: #FFFFFF; color: #1E293B;">
+      </div><button id="signup-btn" onclick="handleSignup()" class="w-full py-3 rounded-lg text-sm font-semibold gradient-mint text-white flex items-center justify-center gap-2"> <span id="signup-text">Create Account</span> <span id="signup-spinner" class="hidden"><i data-lucide="loader-2" class="animate-spin" style="width:16px;height:16px;"></i></span> </button>
+      <p class="text-center text-sm" style="color: #64748B;">Already have an account? <button onclick="switchToLogin()" class="text-orange-500 hover:text-orange-600">Login</button></p>
+     </div>
+    </div>
+   </div>
+   <main>
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden py-24 sm:py-32 px-4">
+     <div class="absolute inset-0 opacity-40" style="background: radial-gradient(ellipse at 50% 30%, #0EA5E922 0%, transparent 60%), radial-gradient(ellipse at 20% 70%, #A855F722 0%, transparent 50%);"></div>
+     <div class="relative max-w-5xl mx-auto text-center">
+      <div class="anim-fade-up inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold mb-6" style="background: rgba(255, 142, 83, 0.1); border: 1px solid rgba(255, 142, 83, 0.3); color: #FF8E53;"><i data-lucide="zap" style="width:14px; height:14px;"></i> Trusted by 50,000+ community members worldwide
+      </div>
+      <h1 id="hero-heading" class="font-heading text-5xl sm:text-6xl lg:text-7xl leading-tight font-bold anim-fade-up-d1" style="color: #0F172A;">Your Holistic Wellness Journey Starts Here</h1>
+      <p id="hero-subtext" class="mt-6 text-lg sm:text-xl max-w-2xl mx-auto anim-fade-up-d2" style="color: #64748B;">Join thousands transforming their health with personalized programs, expert coaching, and a supportive community.</p>
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 anim-fade-up-d3">
+       <button onclick="openAuthModal()" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold gradient-primary text-white transition-all hover:shadow-lg" style="box-shadow: 0 0 20px rgba(255, 107, 107, 0.3);"><i data-lucide="play" style="width:16px; height:16px;"></i> Start Free Trial </button> <button onclick="document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' })" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold border" style="border-color: rgba(255, 142, 83, 0.5); color: #FF8E53;"><i data-lucide="info" style="width:16px; height:16px;"></i> View Pricing </button>
+      </div>
+      <div class="mt-12 grid sm:grid-cols-3 gap-6 anim-fade-up-d4">
+       <div class="text-center">
+        <div class="font-mono font-bold text-2xl" style="color: #FF8E53;">
+         500+
+        </div>
+        <p style="color: #64748B;" class="text-sm mt-1">Expert Coaches</p>
+       </div>
+       <div class="text-center">
+        <div class="font-mono font-bold text-2xl" style="color: #667eea;">
+         2000+
+        </div>
+        <p style="color: #64748B;" class="text-sm mt-1">Wellness Programs</p>
+       </div>
+       <div class="text-center">
+        <div class="font-mono font-bold text-2xl" style="color: #38ef7d;">
+         98%
+        </div>
+        <p style="color: #64748B;" class="text-sm mt-1">Success Rate</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- PROGRAMS SECTION --> <!-- ABOUT HUB SECTION -->
+    <section class="py-24 px-4" style="background: linear-gradient(180deg, rgba(102, 126, 234, 0.05) 0%, transparent 100%);">
+     <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+       <div class="anim-fade-up">
+        <h2 class="font-heading text-4xl sm:text-5xl font-bold mb-6" style="color: #0F172A;">About People Community Hub</h2>
+        <p class="text-lg mb-6" style="color: #475569;">People Community Hub is a revolutionary wellness platform designed to transform your entire approach to health and fitness. Our intelligent hub connects personalized coaching, evidence-based programs, live community events, and holistic wellness practices into one seamless experience.</p>
+        <p class="text-lg mb-6" style="color: #475569;">Since 2020, we've helped over 50,000 members achieve their wellness goals through a combination of cutting-edge technology, expert guidance, and genuine community support. Our mission is simple: make wellness accessible, personal, and sustainable for everyone.</p>
+        <div class="grid sm:grid-cols-2 gap-4 mt-8">
+         <div class="p-4 rounded-lg" style="background: rgba(255, 107, 107, 0.1); border: 1px solid rgba(255, 107, 107, 0.3);">
+          <p class="font-semibold text-sm" style="color: #FF6B6B;">🎯 Science-Based Programs</p>
+          <p class="text-xs mt-2" style="color: #475569;">All programs developed by certified experts</p>
+         </div>
+         <div class="p-4 rounded-lg" style="background: rgba(102, 126, 234, 0.1); border: 1px solid rgba(102, 126, 234, 0.3);">
+          <p class="font-semibold text-sm" style="color: #667eea;">🌍 Global Community</p>
+          <p class="text-xs mt-2" style="color: #475569;">Connect with members worldwide</p>
+         </div>
+         <div class="p-4 rounded-lg" style="background: rgba(0, 210, 252, 0.1); border: 1px solid rgba(0, 210, 252, 0.3);">
+          <p class="font-semibold text-sm" style="color: #00D2FC;">📊 Personalized Analytics</p>
+          <p class="text-xs mt-2" style="color: #475569;">Track progress with detailed insights</p>
+         </div>
+         <div class="p-4 rounded-lg" style="background: rgba(17, 153, 142, 0.1); border: 1px solid rgba(17, 153, 142, 0.3);">
+          <p class="font-semibold text-sm" style="color: #38ef7d;">💪 24/7 Support</p>
+          <p class="text-xs mt-2" style="color: #475569;">Expert assistance whenever you need it</p>
+         </div>
+        </div>
+       </div>
+       <div class="grid grid-cols-2 gap-4 anim-fade-up-d1">
+        <div class="rounded-2xl p-8 text-center card-lift" style="background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 142, 83, 0.1) 100%); border: 1px solid rgba(255, 142, 83, 0.2);">
+         <div class="text-4xl font-mono font-bold mb-2" style="color: #FF8E53;">
+          50K+
+         </div>
+         <p class="text-sm" style="color: #475569;">Active Members</p>
+        </div>
+        <div class="rounded-2xl p-8 text-center card-lift" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); border: 1px solid rgba(102, 126, 234, 0.2);">
+         <div class="text-4xl font-mono font-bold mb-2" style="color: #667eea;">
+          500+
+         </div>
+         <p class="text-sm" style="color: #475569;">Expert Coaches</p>
+        </div>
+        <div class="rounded-2xl p-8 text-center card-lift" style="background: linear-gradient(135deg, rgba(0, 210, 252, 0.1) 0%, rgba(58, 123, 213, 0.1) 100%); border: 1px solid rgba(0, 210, 252, 0.2);">
+         <div class="text-4xl font-mono font-bold mb-2" style="color: #00D2FC;">
+          2000+
+         </div>
+         <p class="text-sm" style="color: #475569;">Wellness Programs</p>
+        </div>
+        <div class="rounded-2xl p-8 text-center card-lift" style="background: linear-gradient(135deg, rgba(17, 153, 142, 0.1) 0%, rgba(56, 239, 125, 0.1) 100%); border: 1px solid rgba(56, 239, 125, 0.2);">
+         <div class="text-4xl font-mono font-bold mb-2" style="color: #38ef7d;">
+          98%
+         </div>
+         <p class="text-sm" style="color: #475569;">Success Rate</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- PROGRAMS SECTION -->
+    <section id="programs" class="py-24 px-4">
+     <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 anim-fade-up">
+       <h2 class="font-heading text-4xl sm:text-5xl font-bold" style="color: #0F172A;">Our Programs</h2>
+       <p class="mt-4 text-lg" style="color: #475569;">Choose from our comprehensive wellness offerings tailored to your needs</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" id="programs-grid">
+      </div>
+     </div>
+    </section><!-- PROGRAMS DETAILS SECTION -->
+    <section class="py-24 px-4" style="background: linear-gradient(180deg, rgba(240, 147, 251, 0.05) 0%, transparent 100%);">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 anim-fade-up">
+       <h2 class="font-heading text-4xl sm:text-5xl font-bold" style="color: #0F172A;">What Each Program Includes</h2>
+       <p class="mt-4 text-lg" style="color: #475569;">Deep dive into the features and benefits of every program</p>
+      </div>
+      <div class="space-y-8"><!-- Mental Clarity -->
+       <div class="glass-effect rounded-2xl p-8 card-lift">
+        <div class="flex items-start gap-6">
+         <div class="w-16 h-16 rounded-2xl gradient-primary flex items-center justify-center shrink-0"><i data-lucide="brain" style="width:32px;height:32px;color:white;"></i>
+         </div>
+         <div class="flex-1">
+          <h3 class="font-heading text-2xl font-bold mb-3" style="color: #0F172A;">Mental Clarity Program</h3>
+          <p class="mb-4" style="color: #475569;">Master meditation, mindfulness, and stress management techniques designed to enhance focus, reduce anxiety, and improve mental wellbeing.</p>
+          <div class="grid sm:grid-cols-3 gap-4">
+           <div>
+            <p class="text-xs font-semibold mb-2" style="color: #FF8E53;">Key Features:</p>
+            <ul class="text-sm space-y-1" style="color: #475569;">
+             <li>✓ Daily guided meditations</li>
+             <li>✓ Breathing exercises</li>
+             <li>✓ Sleep optimization</li>
+            </ul>
+           </div>
+           <div>
+            <p class="text-xs font-semibold mb-2" style="color: #FF8E53;">Duration:</p>
+            <p class="text-sm" style="color: #64748B;">4-12 weeks<br>
+              5-15 min/day</p>
+           </div>
+           <div>
+            <p class="text-xs font-semibold mb-2" style="color: #FF8E53;">Results:</p>
+            <p class="text-sm" style="color: #64748B;">91% report better sleep<br>
+              87% reduced stress</p>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Nutrition -->
+       <div class="rounded-2xl p-8 card-lift" style="background: white; border: 1px solid rgba(102, 126, 234, 0.2);">
+        <div class="flex items-start gap-6">
+         <div class="w-16 h-16 rounded-2xl" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display:flex; align-items:center; justify-content:center;"><i data-lucide="apple" style="width:32px;height:32px;color:white;"></i>
+         </div>
+         <div class="flex-1">
+          <h3 class="font-heading text-2xl font-bold mb-3" style="color: #0F172A;">Nutrition &amp; Wellness Plan</h3>
+          <p class="mb-4" style="color: #475569;">Personalized meal plans, nutritional coaching, and dietary strategies based on your body type, goals, and food preferences.</p>
+          <div class="grid sm:grid-cols-3 gap-4">
+           <div>
+            <p class="text-xs font-semibold mb-2" style="color: #667eea;">Key Features:</p>
+            <ul class="text-sm space-y-1" style="color: #64748B;">
+             <li>✓ Meal planning tools</li>
+             <li>✓ Macro tracking</li>
+             <li>✓ Recipe database</li>
+            </ul>
+           </div>
+           <div>
+            <p class="text-xs font-semibold mb-2" style="color: #667eea;">Duration:</p>
+            <p class="text-sm" style="color: #64748B;">8-16 weeks<br>
+              Flexible schedule</p>
+           </div>
+           <div>
+            <p class="text-xs font-semibold mb-2" style="color: #667eea;">Results:</p>
+            <p class="text-sm" style="color: #64748B;">Average 8-12 lbs loss<br>
+              94% stay on track</p>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Fitness -->
+       <div class="rounded-2xl p-8 card-lift" style="background: white; border: 1px solid rgba(0, 210, 252, 0.2);">
+        <div class="flex items-start gap-6">
+         <div class="w-16 h-16 rounded-2xl" style="background: linear-gradient(135deg, #00D2FC 0%, #3A7BD5 100%); display:flex; align-items:center; justify-content:center;"><i data-lucide="activity" style="width:32px;height:32px;color:white;"></i>
+         </div>
+         <div class="flex-1">
+          <h3 class="font-heading text-2xl font-bold mb-3" style="color: #0F172A;">Fitness Boost Program</h3>
+          <p class="mb-4" style="color: #475569;">High-intensity and strength training routines designed to build muscle, increase endurance, and transform your physique in record time.</p>
+          <div class="grid sm:grid-cols-3 gap-4">
+           <div>
+            <p class="text-xs font-semibold mb-2" style="color: #00D2FC;">Key Features:</p>
+            <ul class="text-sm space-y-1" style="color: #64748B;">
+             <li>✓ Video workouts</li>
+             <li>✓ Progress tracking</li>
+             <li>✓ Form guidance</li>
+            </ul>
+           </div>
+           <div>
+            <p class="text-xs font-semibold mb-2" style="color: #00D2FC;">Duration:</p>
+            <p class="text-sm" style="color: #64748B;">6-12 weeks<br>
+              30-45 min/day</p>
+           </div>
+           <div>
+            <p class="text-xs font-semibold mb-2" style="color: #00D2FC;">Results:</p>
+            <p class="text-sm" style="color: #64748B;">+15 lbs muscle avg<br>
+              +40% strength gain</p>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Holistic Health -->
+       <div class="rounded-2xl p-8 card-lift" style="background: white; border: 1px solid rgba(56, 239, 125, 0.2);">
+        <div class="flex items-start gap-6">
+         <div class="w-16 h-16 rounded-2xl" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); display:flex; align-items:center; justify-content:center;"><i data-lucide="heart" style="width:32px;height:32px;color:white;"></i>
+         </div>
+         <div class="flex-1">
+          <h3 class="font-heading text-2xl font-bold mb-3" style="color: #0F172A;">Holistic Health Mastery</h3>
+          <p class="mb-4" style="color: #475569;">Complete wellness integration combining fitness, nutrition, mental health, sleep science, and lifestyle optimization for total transformation.</p>
+          <div class="grid sm:grid-cols-3 gap-4">
+           <div>
+            <p class="text-xs font-semibold mb-2" style="color: #38ef7d;">Key Features:</p>
+            <ul class="text-sm space-y-1" style="color: #64748B;">
+             <li>✓ All programs combined</li>
+             <li>✓ 1-on-1 coaching</li>
+             <li>✓ Biometric analysis</li>
+            </ul>
+           </div>
+           <div>
+            <p class="text-xs font-semibold mb-2" style="color: #38ef7d;">Duration:</p>
+            <p class="text-sm" style="color: #64748B;">12-24 weeks<br>
+              Comprehensive plan</p>
+           </div>
+           <div>
+            <p class="text-xs font-semibold mb-2" style="color: #38ef7d;">Results:</p>
+            <p class="text-sm" style="color: #64748B;">Complete life change<br>
+              99% satisfaction</p>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- PRICING SECTION -->
+    <section id="pricing" class="py-24 px-4" style="background: linear-gradient(180deg, rgba(255, 107, 107, 0.05) 0%, transparent 100%);">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 anim-fade-up">
+       <h2 class="font-heading text-4xl sm:text-5xl font-bold" style="color: #0F172A;">Simple, Transparent Pricing</h2>
+       <p class="mt-4 text-lg" style="color: #475569;">Cancel anytime. No hidden fees.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8" id="pricing-grid">
+      </div>
+     </div>
+    </section><!-- CLASSES SECTION -->
+    <section class="py-24 px-4">
+     <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 anim-fade-up">
+       <h2 class="font-heading text-4xl sm:text-5xl font-bold" style="color: #0F172A;">Featured Classes</h2>
+       <p class="mt-4 text-lg" style="color: #475569;">Live and on-demand sessions with world-class instructors</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="classes-grid">
+      </div>
+     </div>
+    </section><!-- COMMUNITY SECTION -->
+    <section id="community" class="py-24 px-4" style="background: linear-gradient(180deg, rgba(240, 147, 251, 0.05) 0%, transparent 100%);">
+     <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 anim-fade-up">
+       <h2 class="font-heading text-4xl sm:text-5xl font-bold" style="color: #0F172A;">Community Testimonials</h2>
+       <p class="mt-4 text-lg" style="color: #475569;">Hear from our members</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6" id="testimonials-grid">
+      </div>
+     </div>
+    </section><!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 px-4">
+     <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12 anim-fade-up">
+       <h2 class="font-heading text-4xl sm:text-5xl font-bold" style="color: #0F172A;">Get In Touch</h2>
+       <p class="mt-4 text-lg" style="color: #475569;">Questions? We're here to help</p>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-8">
+       <!-- Contact Info -->
+       <div class="space-y-6">
+        <div class="rounded-2xl p-6 card-lift" style="background: white; border: 1px solid rgba(255, 142, 83, 0.2);">
+         <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 gradient-primary"><i data-lucide="map-pin" style="width:18px;height:18px;color:white;"></i>
+          </div>
+          <div>
+           <h4 class="font-semibold text-sm" style="color:#FF8E53;">Address</h4>
+           <p id="contact-address" class="text-sm mt-0.5" style="color:#64748B;">456 Health Avenue, Wellness City, London SW1A 1AA</p>
+          </div>
+         </div>
+        </div>
+        <div class="rounded-2xl p-6 card-lift" style="background: white; border: 1px solid rgba(0, 210, 252, 0.2);">
+         <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, #00D2FC 0%, #3A7BD5 100%);"><i data-lucide="phone" style="width:18px;height:18px;color:white;"></i>
+          </div>
+          <div>
+           <h4 class="font-semibold text-sm" style="color:#00D2FC;">Phone</h4>
+           <p id="contact-phone" class="text-sm mt-0.5" style="color:#64748B;">+44 7700 123456</p>
+          </div>
+         </div>
+        </div>
+        <div class="rounded-2xl p-6 card-lift" style="background: white; border: 1px solid rgba(102, 126, 234, 0.2);">
+         <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"><i data-lucide="mail" style="width:18px;height:18px;color:white;"></i>
+          </div>
+          <div>
+           <h4 class="font-semibold text-sm" style="color:#667eea;">Email</h4>
+           <p id="contact-email-display" class="text-sm mt-0.5" style="color:#64748B;">hello@wellnessflow.org</p>
+          </div>
+         </div>
+        </div>
+       </div><!-- Contact Form -->
+       <div class="glass-effect rounded-2xl p-8">
+        <form id="contact-form" class="space-y-4">
+         <div>
+          <label for="contact-name" class="block text-sm font-medium mb-2" style="color: #CBD5E1;">Your Name</label> <input id="contact-name" type="text" required class="w-full px-4 py-2.5 rounded-lg border text-sm outline-none focus:ring-2 focus:ring-blue-500" style="border-color: rgba(99, 102, 241, 0.3); background: #0F172A; color: #E2E8F0;">
+         </div>
+         <div>
+          <label for="contact-email" class="block text-sm font-medium mb-2" style="color: #CBD5E1;">Your Email</label> <input id="contact-email" type="email" required class="w-full px-4 py-2.5 rounded-lg border text-sm outline-none focus:ring-2 focus:ring-blue-500" style="border-color: rgba(99, 102, 241, 0.3); background: #0F172A; color: #E2E8F0;">
+         </div>
+         <div>
+          <label for="contact-subject" class="block text-sm font-medium mb-2" style="color: #CBD5E1;">Subject</label> <input id="contact-subject" type="text" required class="w-full px-4 py-2.5 rounded-lg border text-sm outline-none focus:ring-2 focus:ring-blue-500" style="border-color: rgba(99, 102, 241, 0.3); background: #0F172A; color: #E2E8F0;">
+         </div>
+         <div>
+          <label for="contact-message" class="block text-sm font-medium mb-2" style="color: #CBD5E1;">Message</label> <textarea id="contact-message" rows="4" required class="w-full px-4 py-2.5 rounded-lg border text-sm outline-none focus:ring-2 focus:ring-blue-500 resize-none" style="border-color: rgba(99, 102, 241, 0.3); background: #0F172A; color: #E2E8F0;"></textarea>
+         </div><button id="contact-submit-btn" type="submit" class="w-full py-3 rounded-lg text-sm font-semibold gradient-primary text-white flex items-center justify-center gap-2"> <span id="contact-submit-text">Send Message</span> <span id="contact-spinner" class="hidden"><i data-lucide="loader-2" class="animate-spin" style="width:16px;height:16px;"></i></span> </button>
+        </form>
+        <div id="contact-success" class="hidden text-center py-6">
+         <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-3 gradient-mint"><i data-lucide="check-circle" style="width:28px;height:28px;color:white;"></i>
+         </div>
+         <p class="font-heading text-lg" style="color:#10B981;">Message Sent!</p>
+         <p class="text-sm mt-1" style="color:#64748B;">We'll get back to you soon.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- NEWSLETTER SECTION -->
+    <section class="py-16 px-4" style="background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 50%, #FFA502 100%);">
+     <div class="max-w-2xl mx-auto text-center">
+      <h3 class="font-heading text-2xl sm:text-3xl font-bold text-white">Join Our Wellness Newsletter</h3>
+      <p class="mt-3" style="color: rgba(255,255,255,0.9);">Get weekly tips, exclusive offers, and wellness inspiration.</p>
+      <form id="newsletter-form" class="mt-6 flex gap-3" onsubmit="handleNewsletterSubmit(event)">
+       <input type="email" required placeholder="your@email.com" class="flex-1 px-4 py-3 rounded-lg text-sm outline-none focus:ring-2 focus:ring-white" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2);"> <button type="submit" class="px-6 py-3 rounded-lg text-sm font-semibold" style="background: #0F172A; color: #FF8E53;">Subscribe</button>
+      </form>
+     </div>
+    </section>
+   </main><!-- FOOTER -->
+   <footer class="py-12 px-4 border-t" style="border-color: rgba(99, 102, 241, 0.2);">
+    <div class="max-w-7xl mx-auto">
+     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+      <div>
+       <h4 class="font-heading font-bold mb-4" style="color: #FF8E53;">Product</h4>
+       <ul class="space-y-2 text-sm" style="color: #94A3B8;">
+        <li><a href="#" class="hover:text-orange-500">Pricing</a></li>
+        <li><a href="#" class="hover:text-orange-500">Programs</a></li>
+        <li><a href="#" class="hover:text-orange-500">Mobile App</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-heading font-bold mb-4" style="color: #667eea;">Company</h4>
+       <ul class="space-y-2 text-sm" style="color: #64748B;">
+        <li><a href="#" class="hover:text-purple-600">About</a></li>
+        <li><a href="#" class="hover:text-purple-600">Blog</a></li>
+        <li><a href="#" class="hover:text-purple-600">Careers</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-heading font-bold mb-4" style="color: #00D2FC;">Legal</h4>
+       <ul class="space-y-2 text-sm" style="color: #64748B;">
+        <li><a href="#" class="hover:text-cyan-600">Privacy</a></li>
+        <li><a href="#" class="hover:text-cyan-600">Terms</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-heading font-bold mb-4" style="color: #38ef7d;">Connect</h4>
+       <div class="flex gap-4">
+        <a href="#" style="color: #64748B;" class="hover:text-green-600"><i data-lucide="facebook" style="width:20px;height:20px;"></i></a> <a href="#" style="color: #64748B;" class="hover:text-green-600"><i data-lucide="twitter" style="width:20px;height:20px;"></i></a> <a href="#" style="color: #64748B;" class="hover:text-green-600"><i data-lucide="instagram" style="width:20px;height:20px;"></i></a>
+       </div>
+      </div>
+     </div>
+     <div class="border-t pt-8" style="border-color: rgba(255, 142, 83, 0.2);">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm" style="color: #64748B;">
+       <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg gradient-primary flex items-center justify-center"><i data-lucide="sparkles" style="color: white; width:14px; height:14px;"></i>
+        </div><span id="footer-title" class="font-heading font-bold" style="color: #FF8E53;">People Community Hub</span>
+       </div>
+       <p>© 2024 People Community Hub. All rights reserved. Made with 💚 for your wellness.</p>
+      </div>
+     </div>
+    </div>
+   </footer><!-- TOAST CONTAINER -->
+   <div id="toast-container" class="fixed bottom-4 right-4 z-[200] space-y-2"></div>
+  </div>
+  <script>
+    // DATA
+    const PROGRAMS = [
+      { icon: 'brain', title: 'Mental Clarity', desc: 'Meditation & mindfulness', price: '$29/mo', color: '#FF8E53' },
+      { icon: 'apple', title: 'Nutrition Plan', desc: 'Personalized meal guides', price: '$39/mo', color: '#667eea' },
+      { icon: 'activity', title: 'Fitness Boost', desc: 'Workout routines', price: '$49/mo', color: '#00D2FC' },
+      { icon: 'heart', title: 'Holistic Health', desc: 'Complete wellness', price: '$99/mo', color: '#38ef7d' }
+    ];
+
+    const SUBSCRIPTION_TIERS = [
+      { name: 'Starter', price: '$29', period: '/month', features: ['Access to 100+ programs', 'Community forum', 'Mobile app', 'Email support'], highlighted: false },
+      { name: 'Professional', price: '$79', period: '/month', features: ['Everything in Starter', 'Personal coach', '1-on-1 sessions', 'Priority support', 'Workout tracking'], highlighted: true },
+      { name: 'Elite', price: '$149', period: '/month', features: ['Everything in Professional', 'VIP coaching', 'Nutrition planning', 'Sleep coaching', '24/7 support'], highlighted: false }
+    ];
+
+    const CLASSES = [
+      { title: 'Morning Power Yoga', instructor: 'Sarah Chen', time: 'Mon-Fri 6:00 AM', price: '$15', participants: 284 },
+      { title: 'HIIT Cardio Blast', instructor: 'Mike Johnson', time: 'Tue/Thu 5:30 PM', price: '$12', participants: 156 },
+      { title: 'Pilates Core', instructor: 'Emma Wilson', time: 'Daily 10:00 AM', price: '$10', participants: 342 },
+      { title: 'Nutrition Masterclass', instructor: 'Dr. Lisa Park', time: 'Sat 2:00 PM', price: '$25', participants: 89 },
+      { title: 'Breathing & Meditation', instructor: 'James Kumar', time: 'Daily 7:00 PM', price: '$8', participants: 512 },
+      { title: 'Strength Training', instructor: 'Alex Torres', time: 'Mon/Wed/Fri 6:00 PM', price: '$18', participants: 203 }
+    ];
+
+    const TESTIMONIALS = [
+      { name: 'Jessica Brown', rating: 5, text: 'Transformed my life in 3 months. The coaching is incredible!' },
+      { name: 'David Lee', rating: 5, text: 'Best investment I made for my health. Highly recommend WellnessFlow!' },
+      { name: 'Emma Davis', rating: 5, text: 'The community is so supportive. I feel motivated every day.' }
+    ];
+
+    // RENDER FUNCTIONS
+    function renderPrograms() {
+      const grid = document.getElementById('programs-grid');
+      grid.innerHTML = PROGRAMS.map((p, i) => `
+        <div class="rounded-2xl p-6 card-lift anim-fade-up-d${i % 6}" style="background: white; border: 1px solid rgba(${hexToRgb(p.color).join(',')}, 0.2);">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background: linear-gradient(135deg, ${p.color} 0%, ${p.color}dd 100%);">
+            <i data-lucide="${p.icon}" style="width:24px;height:24px;color:white;"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg mb-2" style="color:#0F172A;">${p.title}</h3>
+          <p class="text-sm mb-4" style="color:#64748B;">${p.desc}</p>
+          <div class="text-xl font-mono font-bold" style="color:${p.color};">${p.price}</div>
+        </div>
+      `).join('');
+    }
+
+    function hexToRgb(hex) {
+      const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      return result ? [parseInt(result[1], 16), parseInt(result[2], 16), parseInt(result[3], 16)] : [0, 0, 0];
+    }
+
+    function renderPricing() {
+      const grid = document.getElementById('pricing-grid');
+      grid.innerHTML = SUBSCRIPTION_TIERS.map((tier, i) => `
+        <div class="rounded-2xl p-8 card-lift anim-fade-up-d${i % 3} ${tier.highlighted ? 'gradient-primary' : ''}" style="${tier.highlighted ? 'color: white; background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 50%, #FFA502 100%);' : 'background: white; border: 1px solid rgba(255, 142, 83, 0.2); color: #1E293B;'}">
+          ${tier.highlighted ? '<div class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-3 badge-premium">Most Popular</div>' : '<div class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-3" style="background: rgba(255, 142, 83, 0.1); color: #FF8E53;">Popular</div>'}
+          <h3 class="font-heading text-2xl font-bold">${tier.name}</h3>
+          <div class="mt-4 flex items-baseline gap-1">
+            <span class="font-mono text-4xl font-bold">${tier.price}</span>
+            <span class="text-sm">${tier.period}</span>
+          </div>
+          <ul class="mt-6 space-y-3">
+            ${tier.features.map(f => `<li class="flex items-center gap-2 text-sm"><i data-lucide="check-circle" style="width:16px;height:16px;"></i> ${f}</li>`).join('')}
+          </ul>
+          <button onclick="openAuthModal()" class="w-full mt-8 py-3 rounded-lg font-semibold text-sm transition-all" style="${tier.highlighted ? 'background: #F8FAFC; color: #FF8E53;' : 'background: #FF8E53; color: white;'}">Get Started</button>
+        </div>
+      `).join('');
+    }
+
+    function renderClasses() {
+      const grid = document.getElementById('classes-grid');
+      grid.innerHTML = CLASSES.map((c, i) => `
+        <div class="rounded-2xl p-6 card-lift anim-fade-up-d${i % 6}" style="background: white; border: 1px solid rgba(255, 142, 83, 0.2);">
+          <div class="flex items-start justify-between mb-3">
+            <span class="font-mono font-bold price-tag" style="color:#0EA5E9;">${c.price}</span>
+            <span class="text-xs px-2 py-1 rounded-full badge-premium">Popular</span>
+          </div>
+          <h3 class="font-heading font-bold text-lg mb-1" style="color:#0F172A;">${c.title}</h3>
+          <p class="text-xs mb-3" style="color:#64748B;">${c.instructor}</p>
+          <div class="flex items-center gap-2 text-xs mb-3" style="color:#64748B;">
+            <i data-lucide="clock" style="width:14px;height:14px;"></i> ${c.time}
+          </div>
+          <div class="flex items-center gap-2 text-xs mb-4" style="color:#64748B;">
+            <i data-lucide="users" style="width:14px;height:14px;"></i> ${c.participants} members
+          </div>
+          <button onclick="openAuthModal()" class="w-full py-2 rounded-lg text-sm font-semibold gradient-primary text-white">Book Class</button>
+        </div>
+      `).join('');
+    }
+
+    function renderTestimonials() {
+      const grid = document.getElementById('testimonials-grid');
+      grid.innerHTML = TESTIMONIALS.map((t, i) => `
+        <div class="rounded-2xl p-6 card-lift anim-fade-up-d${i}" style="background: white; border: 1px solid rgba(255, 142, 83, 0.2);">
+          <div class="flex gap-1 mb-3">
+            ${Array(t.rating).fill('<i data-lucide="star" style="width:16px;height:16px;color:#FFB84D;fill:#FFB84D;"></i>').join('')}
+          </div>
+          <p class="text-sm mb-4" style="color:#64748B;">"${t.text}"</p>
+          <p class="font-semibold text-sm" style="color:#0F172A;">${t.name}</p>
+        </div>
+      `).join('');
+    }
+
+    // AUTH FUNCTIONS
+    function openAuthModal() {
+      document.getElementById('auth-modal').classList.remove('hidden');
+      document.getElementById('auth-modal').classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.add('hidden');
+      document.getElementById('auth-modal').classList.remove('flex');
+    }
+
+    function switchToSignup() {
+      document.getElementById('auth-login').classList.add('hidden');
+      document.getElementById('auth-signup').classList.remove('hidden');
+    }
+
+    function switchToLogin() {
+      document.getElementById('auth-login').classList.remove('hidden');
+      document.getElementById('auth-signup').classList.add('hidden');
+    }
+
+    async function handleSignup() {
+      const name = document.getElementById('signup-name').value;
+      const email = document.getElementById('signup-email').value;
+      const phone = document.getElementById('signup-phone').value;
+      const btn = document.getElementById('signup-btn');
+      const txt = document.getElementById('signup-text');
+      const spin = document.getElementById('signup-spinner');
+
+      if (!name || !email) {
+        showToast('Please fill in all required fields', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      txt.textContent = 'Creating...';
+      spin.classList.remove('hidden');
+
+      const result = await window.dataSdk.create({
+        record_type: 'user_signup',
+        user_id: 'user_' + Date.now(),
+        full_name: name,
+        email: email,
+        phone: phone || '',
+        subscription_tier: 'free',
+        subscription_price: '0',
+        event_id: '',
+        event_name: '',
+        notes: 'New signup from WellnessFlow',
+        created_at: new Date().toISOString(),
+        message: '',
+        subject: '',
+        class_id: '',
+        class_name: '',
+        class_price: '',
+        workshop_id: '',
+        workshop_name: ''
+      });
+
+      btn.disabled = false;
+      txt.textContent = 'Create Account';
+      spin.classList.add('hidden');
+
+      if (result.isOk) {
+        showToast(`Welcome ${name}! Your account has been created.`, 'success');
+        closeAuthModal();
+        setTimeout(() => window.location.reload(), 1500);
+      } else {
+        showToast('Signup failed. Please try again.', 'error');
+      }
+    }
+
+    function handleLogin() {
+      const email = document.getElementById('login-email').value;
+      if (email) {
+        showToast(`Logged in as ${email}`, 'success');
+        closeAuthModal();
+      }
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const email = e.target.querySelector('input[type="email"]').value;
+      showToast(`Newsletter subscription confirmed for ${email}!`, 'success');
+      e.target.reset();
+    }
+
+    function showToast(msg, type) {
+      const container = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      const bg = type === 'error' ? '#DC2626' : '#10B981';
+      t.className = 'toast-enter px-4 py-3 rounded-xl text-sm font-medium shadow-lg flex items-center gap-2';
+      t.style.cssText = `background:${bg};color:white;max-width:320px;`;
+      const icon = type === 'error' ? 'alert-circle' : 'check-circle';
+      t.innerHTML = `<i data-lucide="${icon}" style="width:16px;height:16px;flex-shrink:0;"></i><span>${msg}</span>`;
+      container.appendChild(t);
+      lucide.createIcons();
+      setTimeout(() => {
+        t.style.opacity = '0';
+        t.style.transition = 'opacity 0.3s';
+        setTimeout(() => t.remove(), 300);
+      }, 3500);
+    }
+
+    // DATA SDK
+    let allRecords = [];
+    const dataHandler = {
+      onDataChanged(data) {
+        allRecords = data;
+      }
+    };
+
+    // CONTACT FORM
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (allRecords.length >= 999) {
+        showToast('Storage limit reached.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('contact-submit-btn');
+      const txt = document.getElementById('contact-submit-text');
+      const spin = document.getElementById('contact-spinner');
+      btn.disabled = true;
+      txt.textContent = 'Sending...';
+      spin.classList.remove('hidden');
+
+      const result = await window.dataSdk.create({
+        record_type: 'contact_message',
+        user_id: '',
+        event_id: '',
+        event_name: '',
+        full_name: document.getElementById('contact-name').value,
+        email: document.getElementById('contact-email').value,
+        phone: '',
+        subscription_tier: '',
+        subscription_price: '',
+        notes: '',
+        created_at: new Date().toISOString(),
+        subject: document.getElementById('contact-subject').value,
+        message: document.getElementById('contact-message').value,
+        class_id: '',
+        class_name: '',
+        class_price: '',
+        workshop_id: '',
+        workshop_name: ''
+      });
+
+      btn.disabled = false;
+      txt.textContent = 'Send Message';
+      spin.classList.add('hidden');
+
+      if (result.isOk) {
+        document.getElementById('contact-form').classList.add('hidden');
+        document.getElementById('contact-success').classList.remove('hidden');
+        showToast('Message sent successfully!', 'success');
+        setTimeout(() => location.reload(), 2000);
+      } else {
+        showToast('Failed to send. Please try again.', 'error');
+      }
+    });
+
+    // ELEMENT SDK
+    const defaultConfig = {
+      site_title: 'People Community Hub',
+      hero_heading: 'Your Holistic Wellness Journey Starts Here',
+      hero_subtext: 'Join thousands transforming their health',
+      contact_address: '456 Health Avenue, London SW1A 1AA',
+      contact_phone: '+44 7700 123456',
+      contact_email_address: 'hello@communitywealth.org'
+    };
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (cfg) => {
+          const c = { ...defaultConfig, ...cfg };
+          document.getElementById('nav-title').textContent = c.site_title;
+          document.getElementById('footer-title').textContent = c.site_title;
+          document.getElementById('hero-heading').textContent = c.hero_heading;
+          document.getElementById('hero-subtext').textContent = c.hero_subtext;
+          document.getElementById('contact-address').textContent = c.contact_address;
+          document.getElementById('contact-phone').textContent = c.contact_phone;
+          document.getElementById('contact-email-display').textContent = c.contact_email_address;
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['site_title', (cfg && cfg.site_title) || defaultConfig.site_title],
+          ['hero_heading', (cfg && cfg.hero_heading) || defaultConfig.hero_heading],
+          ['hero_subtext', (cfg && cfg.hero_subtext) || defaultConfig.hero_subtext],
+          ['contact_address', (cfg && cfg.contact_address) || defaultConfig.contact_address],
+          ['contact_phone', (cfg && cfg.contact_phone) || defaultConfig.contact_phone],
+          ['contact_email_address', (cfg && cfg.contact_email_address) || defaultConfig.contact_email_address]
+        ])
+      });
+    }
+
+    // INIT
+    async function init() {
+      renderPrograms();
+      renderPricing();
+      renderClasses();
+      renderTestimonials();
+      lucide.createIcons();
+
+      if (window.dataSdk) {
+        await window.dataSdk.init(dataHandler);
+      }
+    }
+
+    document.getElementById('auth-modal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('auth-modal')) closeAuthModal();
+    });
+
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e512bb3432a1239',t:'MTc3NDk3OTE1Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

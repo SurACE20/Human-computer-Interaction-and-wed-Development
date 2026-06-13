@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en" class="h-full scroll-smooth">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WellnessFlow</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { grotesk: ['Space Grotesk', 'sans-serif'] }
+    }
+  }
+}
+</script>
+  <style>
+html, body { height: 100%; margin: 0; }
+body { font-family: 'Space Grotesk', sans-serif; }
+.glass { background: rgba(255,255,255,0.04); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); }
+.glass-strong { background: rgba(255,255,255,0.07); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.12); }
+.neon-btn { background: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899); background-size: 200% 200%; animation: gradShift 4s ease infinite; }
+.neon-btn:hover { box-shadow: 0 0 30px rgba(139,92,246,0.5), 0 0 60px rgba(6,182,212,0.3); transform: translateY(-2px); }
+.neon-border { border-image: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899) 1; }
+@keyframes gradShift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+.float-anim { animation: float 6s ease-in-out infinite; }
+.float-anim-delay { animation: float 7s ease-in-out 1s infinite; }
+.fade-up { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.22,1,0.36,1); }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.card-hover { transition: all 0.4s ease; }
+.card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(139,92,246,0.15); border-color: rgba(139,92,246,0.3); }
+.gradient-text { background: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.timeline-line { background: linear-gradient(180deg, #06b6d4, #8b5cf6, #ec4899); }
+.glow-orb { border-radius: 50%; filter: blur(80px); opacity: 0.15; position: absolute; pointer-events: none; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0a0a1a; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#8b5cf6, #06b6d4); border-radius: 4px; }
+.modal-overlay { background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); }
+.toast { animation: slideIn 0.4s ease, slideOut 0.4s ease 2.6s forwards; }
+@keyframes slideIn { from{transform:translateX(100%);opacity:0} to{transform:translateX(0);opacity:1} }
+@keyframes slideOut { from{transform:translateX(0);opacity:1} to{transform:translateX(100%);opacity:0} }
+.pricing-popular { border: 2px solid transparent; background-image: linear-gradient(rgba(255,255,255,0.07), rgba(255,255,255,0.07)), linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899); background-origin: border-box; background-clip: padding-box, border-box; }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-[#0a0a1a] text-white overflow-auto">
+  <div id="app" class="w-full h-full"><!-- NAV -->
+   <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300" style="background:transparent;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 lg:h-20">
+     <div class="flex items-center gap-2">
+      <div class="w-10 h-10 rounded-xl neon-btn flex items-center justify-center font-bold text-sm">
+       WF
+      </div><span class="text-lg font-semibold hidden sm:block" id="nav-logo-text">WellnessFlow</span>
+     </div>
+     <div class="hidden md:flex items-center gap-8"><a href="#features" class="text-gray-300 hover:text-white transition text-sm">Features</a> <a href="#journey" class="text-gray-300 hover:text-white transition text-sm">Journey</a> <a href="#pricing" class="text-gray-300 hover:text-white transition text-sm">Pricing</a>
+     </div>
+     <div class="flex items-center gap-3"><button onclick="openSignupModal()" class="neon-btn px-5 py-2 rounded-full text-sm font-semibold transition-all">Get Started</button> <button onclick="toggleMobileMenu()" class="md:hidden p-2"><i data-lucide="menu" class="w-6 h-6"></i></button>
+     </div>
+    </div><!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden glass-strong mx-4 mb-4 rounded-2xl p-6"><a href="#features" onclick="closeMobileMenu()" class="block py-3 text-gray-300 hover:text-white border-b border-white/10">Features</a> <a href="#journey" onclick="closeMobileMenu()" class="block py-3 text-gray-300 hover:text-white border-b border-white/10">Journey</a> <a href="#pricing" onclick="closeMobileMenu()" class="block py-3 text-gray-300 hover:text-white">Pricing</a>
+    </div>
+   </nav><!-- HERO -->
+   <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 px-4 overflow-hidden">
+    <div class="glow-orb w-[400px] h-[400px] bg-cyan-500 top-10 -left-40 float-anim"></div>
+    <div class="glow-orb w-[500px] h-[500px] bg-violet-600 top-20 right-[-200px] float-anim-delay"></div>
+    <div class="glow-orb w-[300px] h-[300px] bg-pink-500 bottom-0 left-1/3 float-anim"></div>
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+     <div class="inline-block glass rounded-full px-5 py-2 text-sm text-cyan-300 mb-8"><span class="mr-2">✨</span>Powered by Advanced AI
+     </div>
+     <h1 id="hero-title" class="text-4xl sm:text-5xl lg:text-7xl font-bold leading-tight mb-6">Your <span class="gradient-text">AI-Guided</span><br>
+       Wellness Companion</h1>
+     <p id="hero-subtitle" class="text-gray-400 text-base sm:text-lg lg:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">Meet <strong class="text-white">Ava</strong>, your personal AI wellness coach. She learns your habits, adapts to your goals, and guides you through a transformative health journey — 24/7.</p>
+     <div class="flex flex-col sm:flex-row gap-4 justify-center"><button onclick="openSignupModal()" class="neon-btn px-8 py-4 rounded-full font-semibold text-base transition-all"> Start 7-Day Free Trial <span class="ml-2">→</span> </button> <button onclick="openDemoModal()" class="glass px-8 py-4 rounded-full font-semibold text-base hover:bg-white/10 transition-all flex items-center justify-center gap-2"> <i data-lucide="play-circle" class="w-5 h-5"></i> Watch Demo </button>
+     </div>
+    </div>
+   </section><!-- METRICS -->
+   <section class="py-16 px-4">
+    <div class="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+     <div class="glass rounded-2xl p-6 text-center card-hover fade-up">
+      <div class="text-3xl lg:text-4xl font-bold gradient-text mb-1">
+       98%
+      </div>
+      <div class="text-gray-400 text-sm">
+       Satisfaction Rate
+      </div>
+     </div>
+     <div class="glass rounded-2xl p-6 text-center card-hover fade-up">
+      <div class="text-3xl lg:text-4xl font-bold gradient-text mb-1">
+       2.5M+
+      </div>
+      <div class="text-gray-400 text-sm">
+       Workouts Logged
+      </div>
+     </div>
+     <div class="glass rounded-2xl p-6 text-center card-hover fade-up">
+      <div class="text-3xl lg:text-4xl font-bold gradient-text mb-1">
+       50K+
+      </div>
+      <div class="text-gray-400 text-sm">
+       Active Users
+      </div>
+     </div>
+     <div class="glass rounded-2xl p-6 text-center card-hover fade-up">
+      <div class="text-3xl lg:text-4xl font-bold gradient-text mb-1">
+       24/7
+      </div>
+      <div class="text-gray-400 text-sm">
+       AI Support
+      </div>
+     </div>
+    </div>
+   </section><!-- FEATURES -->
+   <section id="features" class="py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16 fade-up">
+      <h2 class="text-3xl lg:text-5xl font-bold mb-4">Intelligent <span class="gradient-text">Features</span></h2>
+      <p class="text-gray-400 max-w-xl mx-auto">Cutting-edge AI technology designed to understand and enhance your unique wellness journey.</p>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="glass rounded-2xl p-8 card-hover fade-up cursor-pointer transition-all" onclick="toggleFeatureDetail(this, 'goal')">
+       <div class="w-14 h-14 rounded-xl neon-btn flex items-center justify-center mb-5">
+        <i data-lucide="target" class="w-7 h-7"></i>
+       </div>
+       <h3 class="text-xl font-semibold mb-3">Smart Goal Analysis</h3>
+       <p class="text-gray-400 text-sm leading-relaxed">AI breaks down your wellness objectives into achievable milestones with data-driven planning.</p>
+       <div class="mt-4 text-violet-400 text-xs font-semibold flex items-center gap-1"><span>Click to learn more</span> <i data-lucide="chevron-down" class="w-3 h-3 feature-chevron transition-transform"></i>
+       </div>
+       <div class="feature-detail hidden mt-6 pt-6 border-t border-white/10 space-y-3">
+        <h4 class="font-semibold text-cyan-300">Key Benefits:</h4>
+        <ul class="text-sm text-gray-300 space-y-2">
+         <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-green-400 flex-shrink-0"></i><span>Break down complex goals into weekly milestones</span></li>
+         <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-green-400 flex-shrink-0"></i><span>Real-time progress tracking and adjustments</span></li>
+         <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-green-400 flex-shrink-0"></i><span>Personalized success predictions based on your data</span></li>
+         <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-green-400 flex-shrink-0"></i><span>Celebrate milestones with AI-generated insights</span></li>
+        </ul>
+       </div>
+      </div>
+      <div class="glass rounded-2xl p-8 card-hover fade-up cursor-pointer transition-all" onclick="toggleFeatureDetail(this, 'adapt')">
+       <div class="w-14 h-14 rounded-xl neon-btn flex items-center justify-center mb-5">
+        <i data-lucide="refresh-cw" class="w-7 h-7"></i>
+       </div>
+       <h3 class="text-xl font-semibold mb-3">Real-Time Adaptation</h3>
+       <p class="text-gray-400 text-sm leading-relaxed">Workouts and meal plans adjust instantly based on your energy levels, schedule, and feedback.</p>
+       <div class="mt-4 text-violet-400 text-xs font-semibold flex items-center gap-1"><span>Click to learn more</span> <i data-lucide="chevron-down" class="w-3 h-3 feature-chevron transition-transform"></i>
+       </div>
+       <div class="feature-detail hidden mt-6 pt-6 border-t border-white/10 space-y-3">
+        <h4 class="font-semibold text-cyan-300">How It Works:</h4>
+        <ul class="text-sm text-gray-300 space-y-2">
+         <li class="flex gap-2"><i data-lucide="zap" class="w-4 h-4 text-yellow-400 flex-shrink-0"></i><span>Adjust workout intensity based on energy levels</span></li>
+         <li class="flex gap-2"><i data-lucide="zap" class="w-4 h-4 text-yellow-400 flex-shrink-0"></i><span>Reschedule activities around your calendar</span></li>
+         <li class="flex gap-2"><i data-lucide="zap" class="w-4 h-4 text-yellow-400 flex-shrink-0"></i><span>Modify nutrition based on preferences and feedback</span></li>
+         <li class="flex gap-2"><i data-lucide="zap" class="w-4 h-4 text-yellow-400 flex-shrink-0"></i><span>Never miss a session with smart rescheduling</span></li>
+        </ul>
+       </div>
+      </div>
+      <div class="glass rounded-2xl p-8 card-hover fade-up cursor-pointer transition-all" onclick="toggleFeatureDetail(this, 'coach')">
+       <div class="w-14 h-14 rounded-xl neon-btn flex items-center justify-center mb-5">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+       </div>
+       <h3 class="text-xl font-semibold mb-3">Conversational AI Coach</h3>
+       <p class="text-gray-400 text-sm leading-relaxed">Chat with Ava anytime for motivation, advice, and personalized wellness guidance.</p>
+       <div class="mt-4 text-violet-400 text-xs font-semibold flex items-center gap-1"><span>Click to learn more</span> <i data-lucide="chevron-down" class="w-3 h-3 feature-chevron transition-transform"></i>
+       </div>
+       <div class="feature-detail hidden mt-6 pt-6 border-t border-white/10 space-y-3">
+        <h4 class="font-semibold text-cyan-300">Available 24/7:</h4>
+        <ul class="text-sm text-gray-300 space-y-2">
+         <li class="flex gap-2"><i data-lucide="message-square" class="w-4 h-4 text-blue-400 flex-shrink-0"></i><span>Natural language conversations about fitness &amp; health</span></li>
+         <li class="flex gap-2"><i data-lucide="message-square" class="w-4 h-4 text-blue-400 flex-shrink-0"></i><span>Instant motivation during challenging workouts</span></li>
+         <li class="flex gap-2"><i data-lucide="message-square" class="w-4 h-4 text-blue-400 flex-shrink-0"></i><span>Answer questions about nutrition and recovery</span></li>
+         <li class="flex gap-2"><i data-lucide="message-square" class="w-4 h-4 text-blue-400 flex-shrink-0"></i><span>Emotional support and accountability partner</span></li>
+        </ul>
+       </div>
+      </div>
+      <div class="glass rounded-2xl p-8 card-hover fade-up cursor-pointer transition-all" onclick="toggleFeatureDetail(this, 'predict')">
+       <div class="w-14 h-14 rounded-xl neon-btn flex items-center justify-center mb-5">
+        <i data-lucide="activity" class="w-7 h-7"></i>
+       </div>
+       <h3 class="text-xl font-semibold mb-3">Predictive Health Insights</h3>
+       <p class="text-gray-400 text-sm leading-relaxed">Advanced analytics forecast trends and suggest preventive actions for optimal health.</p>
+       <div class="mt-4 text-violet-400 text-xs font-semibold flex items-center gap-1"><span>Click to learn more</span> <i data-lucide="chevron-down" class="w-3 h-3 feature-chevron transition-transform"></i>
+       </div>
+       <div class="feature-detail hidden mt-6 pt-6 border-t border-white/10 space-y-3">
+        <h4 class="font-semibold text-cyan-300">AI-Powered Predictions:</h4>
+        <ul class="text-sm text-gray-300 space-y-2">
+         <li class="flex gap-2"><i data-lucide="trending-up" class="w-4 h-4 text-purple-400 flex-shrink-0"></i><span>Forecast fitness improvements and plateau periods</span></li>
+         <li class="flex gap-2"><i data-lucide="trending-up" class="w-4 h-4 text-purple-400 flex-shrink-0"></i><span>Identify potential injury risks before they happen</span></li>
+         <li class="flex gap-2"><i data-lucide="trending-up" class="w-4 h-4 text-purple-400 flex-shrink-0"></i><span>Suggest preventive actions to maintain health</span></li>
+         <li class="flex gap-2"><i data-lucide="trending-up" class="w-4 h-4 text-purple-400 flex-shrink-0"></i><span>Track long-term wellness trends and patterns</span></li>
+        </ul>
+       </div>
+      </div>
+      <div class="glass rounded-2xl p-8 card-hover fade-up cursor-pointer transition-all" onclick="toggleFeatureDetail(this, 'community')">
+       <div class="w-14 h-14 rounded-xl neon-btn flex items-center justify-center mb-5">
+        <i data-lucide="users" class="w-7 h-7"></i>
+       </div>
+       <h3 class="text-xl font-semibold mb-3">Community Accountability</h3>
+       <p class="text-gray-400 text-sm leading-relaxed">Join challenges, share progress, and stay motivated with a supportive community.</p>
+       <div class="mt-4 text-violet-400 text-xs font-semibold flex items-center gap-1"><span>Click to learn more</span> <i data-lucide="chevron-down" class="w-3 h-3 feature-chevron transition-transform"></i>
+       </div>
+       <div class="feature-detail hidden mt-6 pt-6 border-t border-white/10 space-y-3">
+        <h4 class="font-semibold text-cyan-300">Community Features:</h4>
+        <ul class="text-sm text-gray-300 space-y-2">
+         <li class="flex gap-2"><i data-lucide="award" class="w-4 h-4 text-orange-400 flex-shrink-0"></i><span>Join themed challenges with leaderboards</span></li>
+         <li class="flex gap-2"><i data-lucide="award" class="w-4 h-4 text-orange-400 flex-shrink-0"></i><span>Share achievements and get recognized</span></li>
+         <li class="flex gap-2"><i data-lucide="award" class="w-4 h-4 text-orange-400 flex-shrink-0"></i><span>Find workout buddies with similar goals</span></li>
+         <li class="flex gap-2"><i data-lucide="award" class="w-4 h-4 text-orange-400 flex-shrink-0"></i><span>Earn badges and unlock exclusive content</span></li>
+        </ul>
+       </div>
+      </div>
+      <div class="glass rounded-2xl p-8 card-hover fade-up cursor-pointer transition-all" onclick="toggleFeatureDetail(this, 'privacy')">
+       <div class="w-14 h-14 rounded-xl neon-btn flex items-center justify-center mb-5">
+        <i data-lucide="shield" class="w-7 h-7"></i>
+       </div>
+       <h3 class="text-xl font-semibold mb-3">Privacy-First Design</h3>
+       <p class="text-gray-400 text-sm leading-relaxed">End-to-end encryption ensures your health data remains secure and private.</p>
+       <div class="mt-4 text-violet-400 text-xs font-semibold flex items-center gap-1"><span>Click to learn more</span> <i data-lucide="chevron-down" class="w-3 h-3 feature-chevron transition-transform"></i>
+       </div>
+       <div class="feature-detail hidden mt-6 pt-6 border-t border-white/10 space-y-3">
+        <h4 class="font-semibold text-cyan-300">Security &amp; Privacy:</h4>
+        <ul class="text-sm text-gray-300 space-y-2">
+         <li class="flex gap-2"><i data-lucide="lock" class="w-4 h-4 text-red-400 flex-shrink-0"></i><span>End-to-end encryption for all data</span></li>
+         <li class="flex gap-2"><i data-lucide="lock" class="w-4 h-4 text-red-400 flex-shrink-0"></i><span>GDPR and HIPAA compliant architecture</span></li>
+         <li class="flex gap-2"><i data-lucide="lock" class="w-4 h-4 text-red-400 flex-shrink-0"></i><span>No third-party data sharing without consent</span></li>
+         <li class="flex gap-2"><i data-lucide="lock" class="w-4 h-4 text-red-400 flex-shrink-0"></i><span>Regular security audits and updates</span></li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- JOURNEY TIMELINE -->
+   <section id="journey" class="py-20 px-4">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-16 fade-up">
+      <h2 class="text-3xl lg:text-5xl font-bold mb-4">Your Wellness <span class="gradient-text">Journey</span></h2>
+      <p class="text-gray-400 max-w-xl mx-auto">See how Ava transforms your health experience over time.</p>
+     </div>
+     <div class="relative">
+      <div class="absolute left-6 lg:left-1/2 top-0 bottom-0 w-0.5 timeline-line transform lg:-translate-x-1/2"></div><!-- Day 1 -->
+      <div class="relative flex flex-col lg:flex-row items-start lg:items-center mb-12 fade-up">
+       <div class="lg:w-1/2 lg:pr-12 lg:text-right pl-16 lg:pl-0">
+        <div class="glass-strong rounded-2xl p-6 card-hover cursor-pointer transition-all" onclick="toggleJourneyDetail(this, 'day1')">
+         <div class="text-cyan-400 text-sm font-semibold mb-2">
+          Day 1
+         </div>
+         <h3 class="text-lg font-semibold mb-2">Smart Onboarding</h3>
+         <p class="text-gray-400 text-sm">Ava learns your goals, preferences, fitness level, and health history through an intuitive conversation.</p>
+         <div class="mt-3 text-cyan-300 text-xs font-semibold flex items-center gap-1"><span>Click to expand</span> <i data-lucide="chevron-down" class="w-3 h-3 journey-chevron transition-transform"></i>
+         </div>
+         <div class="journey-detail hidden mt-4 pt-4 border-t border-white/10 space-y-3">
+          <h4 class="font-semibold text-cyan-300 flex items-center gap-2"><i data-lucide="clipboard-list" class="w-4 h-4"></i>What Happens:</h4>
+          <ul class="text-sm text-gray-300 space-y-2">
+           <li class="flex gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-cyan-400 flex-shrink-0"></i><span>Complete wellness assessment questionnaire</span></li>
+           <li class="flex gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-cyan-400 flex-shrink-0"></i><span>Share your current fitness level and experience</span></li>
+           <li class="flex gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-cyan-400 flex-shrink-0"></i><span>Set specific health &amp; fitness goals</span></li>
+           <li class="flex gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-cyan-400 flex-shrink-0"></i><span>Ava creates your initial wellness profile</span></li>
+          </ul>
+          <h4 class="font-semibold text-cyan-300 flex items-center gap-2 mt-4"><i data-lucide="target" class="w-4 h-4"></i>Expected Outcomes:</h4>
+          <ul class="text-sm text-gray-300 space-y-2">
+           <li>Personalized AI coach ready to support you</li>
+           <li>First workout recommendation matching your level</li>
+           <li>Baseline metrics recorded for tracking</li>
+           <li>Access to full app features enabled</li>
+          </ul>
+         </div>
+        </div>
+       </div>
+       <div class="absolute left-3 lg:left-1/2 w-7 h-7 rounded-full neon-btn flex items-center justify-center transform lg:-translate-x-1/2 z-10">
+        <span class="text-xs font-bold">1</span>
+       </div>
+       <div class="lg:w-1/2 lg:pl-12 hidden lg:block"></div>
+      </div><!-- Week 1 -->
+      <div class="relative flex flex-col lg:flex-row items-start lg:items-center mb-12 fade-up">
+       <div class="lg:w-1/2 lg:pr-12 hidden lg:block"></div>
+       <div class="absolute left-3 lg:left-1/2 w-7 h-7 rounded-full neon-btn flex items-center justify-center transform lg:-translate-x-1/2 z-10">
+        <span class="text-xs font-bold">2</span>
+       </div>
+       <div class="lg:w-1/2 lg:pl-12 pl-16">
+        <div class="glass-strong rounded-2xl p-6 card-hover cursor-pointer transition-all" onclick="toggleJourneyDetail(this, 'week1')">
+         <div class="text-violet-400 text-sm font-semibold mb-2">
+          Week 1
+         </div>
+         <h3 class="text-lg font-semibold mb-2">Learning Your Patterns</h3>
+         <p class="text-gray-400 text-sm">AI analyzes your routines, sleep, and activity to build a comprehensive wellness profile.</p>
+         <div class="mt-3 text-violet-300 text-xs font-semibold flex items-center gap-1"><span>Click to expand</span> <i data-lucide="chevron-down" class="w-3 h-3 journey-chevron transition-transform"></i>
+         </div>
+         <div class="journey-detail hidden mt-4 pt-4 border-t border-white/10 space-y-3">
+          <h4 class="font-semibold text-violet-300 flex items-center gap-2"><i data-lucide="activity" class="w-4 h-4"></i>What Happens:</h4>
+          <ul class="text-sm text-gray-300 space-y-2">
+           <li class="flex gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-violet-400 flex-shrink-0"></i><span>Complete your first 3-4 workouts with Ava</span></li>
+           <li class="flex gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-violet-400 flex-shrink-0"></i><span>Log meals and hydration daily</span></li>
+           <li class="flex gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-violet-400 flex-shrink-0"></i><span>Track sleep patterns and recovery</span></li>
+           <li class="flex gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-violet-400 flex-shrink-0"></i><span>AI learns your preferences and energy patterns</span></li>
+          </ul>
+          <h4 class="font-semibold text-violet-300 flex items-center gap-2 mt-4"><i data-lucide="bar-chart-2" class="w-4 h-4"></i>Expected Outcomes:</h4>
+          <ul class="text-sm text-gray-300 space-y-2">
+           <li>Initial baseline metrics established</li>
+           <li>Ava identifies your optimal workout times</li>
+           <li>Insights into your current fitness level</li>
+           <li>First week energy and motivation report</li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div><!-- Week 2-3 -->
+      <div class="relative flex flex-col lg:flex-row items-start lg:items-center mb-12 fade-up">
+       <div class="lg:w-1/2 lg:pr-12 lg:text-right pl-16 lg:pl-0">
+        <div class="glass-strong rounded-2xl p-6 card-hover cursor-pointer transition-all" onclick="toggleJourneyDetail(this, 'week23')">
+         <div class="text-pink-400 text-sm font-semibold mb-2">
+          Week 2–3
+         </div>
+         <h3 class="text-lg font-semibold mb-2">Personalization</h3>
+         <p class="text-gray-400 text-sm">Your plans become hyper-personalized as Ava refines recommendations based on real results.</p>
+         <div class="mt-3 text-pink-300 text-xs font-semibold flex items-center gap-1"><span>Click to expand</span> <i data-lucide="chevron-down" class="w-3 h-3 journey-chevron transition-transform"></i>
+         </div>
+         <div class="journey-detail hidden mt-4 pt-4 border-t border-white/10 space-y-3">
+          <h4 class="font-semibold text-pink-300 flex items-center gap-2"><i data-lucide="zap" class="w-4 h-4"></i>What Happens:</h4>
+          <ul class="text-sm text-gray-300 space-y-2">
+           <li class="flex gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-pink-400 flex-shrink-0"></i><span>Ava adjusts workout difficulty based on performance</span></li>
+           <li class="flex gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-pink-400 flex-shrink-0"></i><span>Nutrition plans tailored to your food preferences</span></li>
+           <li class="flex gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-pink-400 flex-shrink-0"></i><span>Recovery recommendations based on fatigue levels</span></li>
+           <li class="flex gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-pink-400 flex-shrink-0"></i><span>First major fitness milestone in sight</span></li>
+          </ul>
+          <h4 class="font-semibold text-pink-300 flex items-center gap-2 mt-4"><i data-lucide="award" class="w-4 h-4"></i>Expected Outcomes:</h4>
+          <ul class="text-sm text-gray-300 space-y-2">
+           <li>Notable improvements in strength or endurance</li>
+           <li>Better sleep quality observed</li>
+           <li>Increased energy levels throughout the day</li>
+           <li>First celebration milestone unlocked</li>
+          </ul>
+         </div>
+        </div>
+       </div>
+       <div class="absolute left-3 lg:left-1/2 w-7 h-7 rounded-full neon-btn flex items-center justify-center transform lg:-translate-x-1/2 z-10">
+        <span class="text-xs font-bold">3</span>
+       </div>
+       <div class="lg:w-1/2 lg:pl-12 hidden lg:block"></div>
+      </div><!-- Month 2+ -->
+      <div class="relative flex flex-col lg:flex-row items-start lg:items-center fade-up">
+       <div class="lg:w-1/2 lg:pr-12 hidden lg:block"></div>
+       <div class="absolute left-3 lg:left-1/2 w-7 h-7 rounded-full neon-btn flex items-center justify-center transform lg:-translate-x-1/2 z-10">
+        <span class="text-xs font-bold">4</span>
+       </div>
+       <div class="lg:w-1/2 lg:pl-12 pl-16">
+        <div class="glass-strong rounded-2xl p-6 card-hover cursor-pointer transition-all" onclick="toggleJourneyDetail(this, 'month2')">
+         <div class="text-cyan-400 text-sm font-semibold mb-2">
+          Month 2+
+         </div>
+         <h3 class="text-lg font-semibold mb-2">Advanced Intelligence</h3>
+         <p class="text-gray-400 text-sm">Ava predicts needs before you ask, delivering proactive health insights and adjustments.</p>
+         <div class="mt-3 text-cyan-300 text-xs font-semibold flex items-center gap-1"><span>Click to expand</span> <i data-lucide="chevron-down" class="w-3 h-3 journey-chevron transition-transform"></i>
+         </div>
+         <div class="journey-detail hidden mt-4 pt-4 border-t border-white/10 space-y-3">
+          <h4 class="font-semibold text-cyan-300 flex items-center gap-2"><i data-lucide="brain" class="w-4 h-4"></i>What Happens:</h4>
+          <ul class="text-sm text-gray-300 space-y-2">
+           <li class="flex gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-cyan-400 flex-shrink-0"></i><span>Ava predicts health trends weeks in advance</span></li>
+           <li class="flex gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-cyan-400 flex-shrink-0"></i><span>Proactive injury prevention recommendations</span></li>
+           <li class="flex gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-cyan-400 flex-shrink-0"></i><span>Advanced analytics and performance insights</span></li>
+           <li class="flex gap-2"><i data-lucide="arrow-right" class="w-4 h-4 text-cyan-400 flex-shrink-0"></i><span>Long-term wellness goals on track</span></li>
+          </ul>
+          <h4 class="font-semibold text-cyan-300 flex items-center gap-2 mt-4"><i data-lucide="trending-up" class="w-4 h-4"></i>Expected Outcomes:</h4>
+          <ul class="text-sm text-gray-300 space-y-2">
+           <li>Significant fitness transformation achieved</li>
+           <li>Sustained energy and mental clarity</li>
+           <li>Preventive health measures in place</li>
+           <li>Community achievements and badges earned</li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- PRICING -->
+   <section id="pricing" class="py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16 fade-up">
+      <h2 class="text-3xl lg:text-5xl font-bold mb-4">Simple <span class="gradient-text">Pricing</span></h2>
+      <p class="text-gray-400 max-w-xl mx-auto">Choose the plan that fits your wellness ambitions.</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-6 lg:gap-8"><!-- Starter -->
+      <div class="glass rounded-2xl p-8 card-hover fade-up flex flex-col">
+       <h3 class="text-xl font-semibold mb-2">Starter</h3>
+       <div class="mb-6">
+        <span class="text-4xl font-bold">£29</span><span class="text-gray-400">/mo</span>
+       </div>
+       <ul class="space-y-3 mb-8 flex-1 text-sm text-gray-300">
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i>AI-powered workouts</li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i>Basic meal suggestions</li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i>Progress tracking</li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i>Email support</li>
+       </ul><button onclick="openSignupModal()" class="w-full glass py-3 rounded-full font-semibold hover:bg-white/10 transition">Choose Starter</button>
+      </div><!-- Professional -->
+      <div class="pricing-popular rounded-2xl p-8 card-hover fade-up flex flex-col relative">
+       <div class="absolute -top-3 left-1/2 -translate-x-1/2 neon-btn px-4 py-1 rounded-full text-xs font-semibold">
+        Most Popular
+       </div>
+       <h3 class="text-xl font-semibold mb-2">Professional</h3>
+       <div class="mb-6">
+        <span class="text-4xl font-bold">£79</span><span class="text-gray-400">/mo</span>
+       </div>
+       <ul class="space-y-3 mb-8 flex-1 text-sm text-gray-300">
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i>Everything in Starter</li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i>Conversational AI coach</li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i>Advanced analytics</li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i>Custom nutrition plans</li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i>Priority support</li>
+       </ul><button onclick="openSignupModal()" class="w-full neon-btn py-3 rounded-full font-semibold transition-all">Choose Professional</button>
+      </div><!-- Elite -->
+      <div class="glass rounded-2xl p-8 card-hover fade-up flex flex-col">
+       <h3 class="text-xl font-semibold mb-2">Elite</h3>
+       <div class="mb-6">
+        <span class="text-4xl font-bold">£149</span><span class="text-gray-400">/mo</span>
+       </div>
+       <ul class="space-y-3 mb-8 flex-1 text-sm text-gray-300">
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i>Everything in Professional</li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i>1-on-1 human coaching</li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i>Predictive health insights</li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i>Family plan (up to 4)</li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i>Dedicated account manager</li>
+       </ul><button onclick="openSignupModal()" class="w-full glass py-3 rounded-full font-semibold hover:bg-white/10 transition">Choose Elite</button>
+      </div>
+     </div>
+    </div>
+   </section><!-- NUTRITION PLANS -->
+   <section class="py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16 fade-up">
+      <h2 class="text-3xl lg:text-5xl font-bold mb-4">AI <span class="gradient-text">Nutrition Plans</span></h2>
+      <p class="text-gray-400 max-w-xl mx-auto">Personalized meal plans crafted by AI to match your goals and preferences.</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-6">
+      <div class="glass rounded-2xl overflow-hidden card-hover fade-up">
+       <div class="h-40 neon-btn flex items-center justify-center">
+        <i data-lucide="sun" class="w-16 h-16 opacity-60"></i>
+       </div>
+       <div class="p-6">
+        <h3 class="text-lg font-semibold mb-2">Mediterranean Balance</h3>
+        <p class="text-gray-400 text-sm mb-4">Heart-healthy meals rich in olive oil, fresh vegetables, lean proteins and whole grains.</p>
+        <div class="flex gap-2 flex-wrap"><span class="glass text-xs px-3 py-1 rounded-full text-cyan-300">Anti-Inflammatory</span> <span class="glass text-xs px-3 py-1 rounded-full text-violet-300">Heart Health</span>
+        </div>
+       </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden card-hover fade-up">
+       <div class="h-40 flex items-center justify-center" style="background:linear-gradient(135deg,#8b5cf680,#ec489980)">
+        <i data-lucide="zap" class="w-16 h-16 opacity-60"></i>
+       </div>
+       <div class="p-6">
+        <h3 class="text-lg font-semibold mb-2">High-Performance</h3>
+        <p class="text-gray-400 text-sm mb-4">Macro-optimized plans for athletes and active individuals pushing their limits.</p>
+        <div class="flex gap-2 flex-wrap"><span class="glass text-xs px-3 py-1 rounded-full text-pink-300">Muscle Growth</span> <span class="glass text-xs px-3 py-1 rounded-full text-cyan-300">Recovery</span>
+        </div>
+       </div>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden card-hover fade-up">
+       <div class="h-40 flex items-center justify-center" style="background:linear-gradient(135deg,#06b6d480,#10b98180)">
+        <i data-lucide="leaf" class="w-16 h-16 opacity-60"></i>
+       </div>
+       <div class="p-6">
+        <h3 class="text-lg font-semibold mb-2">Plant-Based Living</h3>
+        <p class="text-gray-400 text-sm mb-4">Complete vegan and vegetarian plans ensuring optimal nutrition without compromise.</p>
+        <div class="flex gap-2 flex-wrap"><span class="glass text-xs px-3 py-1 rounded-full text-green-300">Sustainable</span> <span class="glass text-xs px-3 py-1 rounded-full text-violet-300">Nutrient-Dense</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- LOCATIONS -->
+   <section class="py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16 fade-up">
+      <h2 class="text-3xl lg:text-5xl font-bold mb-4">Global Wellness <span class="gradient-text">Locations</span></h2>
+      <p class="text-gray-400 max-w-xl mx-auto">Visit our premium wellness studios for in-person experiences.</p>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="glass rounded-2xl p-6 card-hover fade-up text-center">
+       <div class="w-12 h-12 rounded-xl neon-btn flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="map-pin" class="w-6 h-6"></i>
+       </div>
+       <h3 class="font-semibold mb-1">London Studio</h3>
+       <p class="text-gray-400 text-sm">Covent Garden, WC2</p>
+      </div>
+      <div class="glass rounded-2xl p-6 card-hover fade-up text-center">
+       <div class="w-12 h-12 rounded-xl neon-btn flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="map-pin" class="w-6 h-6"></i>
+       </div>
+       <h3 class="font-semibold mb-1">Manchester Hub</h3>
+       <p class="text-gray-400 text-sm">Northern Quarter, M1</p>
+      </div>
+      <div class="glass rounded-2xl p-6 card-hover fade-up text-center">
+       <div class="w-12 h-12 rounded-xl neon-btn flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="map-pin" class="w-6 h-6"></i>
+       </div>
+       <h3 class="font-semibold mb-1">Birmingham Center</h3>
+       <p class="text-gray-400 text-sm">Jewellery Quarter, B1</p>
+      </div>
+      <div class="glass rounded-2xl p-6 card-hover fade-up text-center">
+       <div class="w-12 h-12 rounded-xl neon-btn flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="map-pin" class="w-6 h-6"></i>
+       </div>
+       <h3 class="font-semibold mb-1">Edinburgh Studio</h3>
+       <p class="text-gray-400 text-sm">New Town, EH2</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- SUPPORT -->
+   <section class="py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16 fade-up">
+      <h2 class="text-3xl lg:text-5xl font-bold mb-4">We're Here to <span class="gradient-text">Help</span></h2>
+      <p class="text-gray-400 max-w-xl mx-auto">Multiple ways to get the support you need.</p>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="glass rounded-2xl p-6 card-hover fade-up text-center">
+       <div class="w-12 h-12 rounded-xl neon-btn flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+       </div>
+       <h3 class="font-semibold mb-1">Live Chat</h3>
+       <p class="text-gray-400 text-sm">Instant AI-powered support available around the clock.</p>
+      </div>
+      <div class="glass rounded-2xl p-6 card-hover fade-up text-center">
+       <div class="w-12 h-12 rounded-xl neon-btn flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="mail" class="w-6 h-6"></i>
+       </div>
+       <h3 class="font-semibold mb-1">Email Support</h3>
+       <p class="text-gray-400 text-sm">Detailed responses within 24 hours guaranteed.</p>
+      </div>
+      <div class="glass rounded-2xl p-6 card-hover fade-up text-center">
+       <div class="w-12 h-12 rounded-xl neon-btn flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="phone" class="w-6 h-6"></i>
+       </div>
+       <h3 class="font-semibold mb-1">Phone Support</h3>
+       <p class="text-gray-400 text-sm">Speak directly with our wellness specialists.</p>
+      </div>
+      <div class="glass rounded-2xl p-6 card-hover fade-up text-center">
+       <div class="w-12 h-12 rounded-xl neon-btn flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="help-circle" class="w-6 h-6"></i>
+       </div>
+       <h3 class="font-semibold mb-1">FAQ</h3>
+       <p class="text-gray-400 text-sm">Comprehensive knowledge base with answers to common questions.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- CONTACT FORM -->
+   <section class="py-20 px-4">
+    <div class="max-w-2xl mx-auto fade-up">
+     <div class="text-center mb-12">
+      <h2 class="text-3xl lg:text-5xl font-bold mb-4">Get in <span class="gradient-text">Touch</span></h2>
+      <p class="text-gray-400">Have questions? We'd love to hear from you.</p>
+     </div>
+     <form id="contact-form" class="glass-strong rounded-2xl p-8 space-y-6">
+      <div class="grid sm:grid-cols-2 gap-6">
+       <div><label for="cf-name" class="block text-sm text-gray-300 mb-2">Name</label> <input id="cf-name" type="text" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-violet-500 transition" placeholder="Your name">
+       </div>
+       <div><label for="cf-email" class="block text-sm text-gray-300 mb-2">Email</label> <input id="cf-email" type="email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-violet-500 transition" placeholder="you@example.com">
+       </div>
+      </div>
+      <div><label for="cf-subject" class="block text-sm text-gray-300 mb-2">Subject</label> <input id="cf-subject" type="text" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-violet-500 transition" placeholder="How can we help?">
+      </div>
+      <div><label for="cf-message" class="block text-sm text-gray-300 mb-2">Message</label> <textarea id="cf-message" rows="4" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-violet-500 transition resize-none" placeholder="Tell us more..."></textarea>
+      </div><button type="submit" class="w-full neon-btn py-4 rounded-full font-semibold transition-all text-base">Send Message</button>
+     </form>
+    </div>
+   </section><!-- FINAL CTA -->
+   <section class="py-24 px-4 relative overflow-hidden">
+    <div class="glow-orb w-[400px] h-[400px] bg-violet-600 top-0 left-1/4"></div>
+    <div class="glow-orb w-[300px] h-[300px] bg-cyan-500 bottom-0 right-1/4"></div>
+    <div class="max-w-3xl mx-auto text-center relative z-10 fade-up">
+     <h2 id="cta-heading" class="text-3xl lg:text-5xl font-bold mb-6">Ready to Transform Your <span class="gradient-text">Wellness</span>?</h2>
+     <p class="text-gray-400 text-lg mb-10 max-w-xl mx-auto">Join thousands who've already started their AI-guided wellness journey with WellnessFlow.</p><button onclick="openSignupModal()" class="neon-btn px-10 py-4 rounded-full font-semibold text-lg transition-all">Start Your Free Trial →</button>
+    </div>
+   </section><!-- FOOTER -->
+   <footer class="border-t border-white/10 py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+     <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+      <div class="lg:col-span-1">
+       <div class="flex items-center gap-2 mb-4">
+        <div class="w-10 h-10 rounded-xl neon-btn flex items-center justify-center font-bold text-sm">
+         WF
+        </div><span class="text-lg font-semibold">WellnessFlow</span>
+       </div>
+       <p class="text-gray-400 text-sm leading-relaxed">AI-powered wellness for a healthier, happier you.</p>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4 text-sm uppercase tracking-wider text-gray-300">Product</h4>
+       <ul class="space-y-2 text-sm text-gray-400">
+        <li class="hover:text-white transition cursor-pointer">Features</li>
+        <li class="hover:text-white transition cursor-pointer">Pricing</li>
+        <li class="hover:text-white transition cursor-pointer">Integrations</li>
+        <li class="hover:text-white transition cursor-pointer">API</li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4 text-sm uppercase tracking-wider text-gray-300">Company</h4>
+       <ul class="space-y-2 text-sm text-gray-400">
+        <li class="hover:text-white transition cursor-pointer">About</li>
+        <li class="hover:text-white transition cursor-pointer">Blog</li>
+        <li class="hover:text-white transition cursor-pointer">Careers</li>
+        <li class="hover:text-white transition cursor-pointer">Press</li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4 text-sm uppercase tracking-wider text-gray-300">Support</h4>
+       <ul class="space-y-2 text-sm text-gray-400">
+        <li class="hover:text-white transition cursor-pointer">Help Center</li>
+        <li class="hover:text-white transition cursor-pointer">Contact</li>
+        <li class="hover:text-white transition cursor-pointer">Status</li>
+        <li class="hover:text-white transition cursor-pointer">Community</li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4 text-sm uppercase tracking-wider text-gray-300">Legal</h4>
+       <ul class="space-y-2 text-sm text-gray-400">
+        <li class="hover:text-white transition cursor-pointer">Privacy</li>
+        <li class="hover:text-white transition cursor-pointer">Terms</li>
+        <li class="hover:text-white transition cursor-pointer">Cookies</li>
+        <li class="hover:text-white transition cursor-pointer">Licenses</li>
+       </ul>
+      </div>
+     </div>
+     <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-gray-500 text-sm">© 2024 WellnessFlow. All rights reserved.</p>
+      <div class="flex gap-4"><span class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-white/10 transition cursor-pointer"><i data-lucide="twitter" class="w-4 h-4"></i></span> <span class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-white/10 transition cursor-pointer"><i data-lucide="linkedin" class="w-4 h-4"></i></span> <span class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-white/10 transition cursor-pointer"><i data-lucide="instagram" class="w-4 h-4"></i></span> <span class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-white/10 transition cursor-pointer"><i data-lucide="github" class="w-4 h-4"></i></span>
+      </div>
+     </div>
+    </div>
+   </footer><!-- SIGNUP MODAL -->
+   <div id="signup-modal" class="fixed inset-0 z-[100] hidden items-center justify-center modal-overlay p-4" style="display:none;">
+    <div class="glass-strong rounded-3xl p-8 max-w-md w-full relative" onclick="event.stopPropagation()"><button onclick="closeSignupModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white"><i data-lucide="x" class="w-6 h-6"></i></button>
+     <h3 class="text-2xl font-bold mb-2">Start Your Free Trial</h3>
+     <p class="text-gray-400 text-sm mb-6">7 days free, no commitment required.</p>
+     <form id="signup-form" class="space-y-4">
+      <div>
+       <label for="su-name" class="block text-sm text-gray-300 mb-1">Full Name</label><input id="su-name" type="text" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-violet-500 transition" placeholder="Jane Doe">
+      </div>
+      <div>
+       <label for="su-email" class="block text-sm text-gray-300 mb-1">Email</label><input id="su-email" type="email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-violet-500 transition" placeholder="jane@example.com">
+      </div><button type="submit" class="w-full neon-btn py-3 rounded-full font-semibold transition-all">Get Started Free</button>
+     </form>
+    </div>
+   </div><!-- DEMO MODAL -->
+   <div id="demo-modal" class="fixed inset-0 z-[100] hidden items-center justify-center modal-overlay p-4" style="display:none;">
+    <div class="glass-strong rounded-3xl p-8 max-w-lg w-full relative" onclick="event.stopPropagation()"><button onclick="closeDemoModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white"><i data-lucide="x" class="w-6 h-6"></i></button>
+     <h3 class="text-2xl font-bold mb-2">Watch Demo</h3>
+     <p class="text-gray-400 text-sm mb-6">See how WellnessFlow compares to traditional coaching.</p>
+     <div class="grid grid-cols-2 gap-4 mb-6">
+      <div class="glass rounded-xl p-4 text-center">
+       <div class="text-lg font-bold gradient-text mb-2">
+        WellnessFlow
+       </div>
+       <ul class="text-sm text-gray-300 space-y-2 text-left">
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-cyan-400 flex-shrink-0"></i>24/7 AI coaching</li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-cyan-400 flex-shrink-0"></i>Instant adaptation</li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-cyan-400 flex-shrink-0"></i>Predictive insights</li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-cyan-400 flex-shrink-0"></i>From £29/mo</li>
+       </ul>
+      </div>
+      <div class="glass rounded-xl p-4 text-center">
+       <div class="text-lg font-bold text-gray-400 mb-2">
+        Traditional
+       </div>
+       <ul class="text-sm text-gray-500 space-y-2 text-left">
+        <li class="flex items-center gap-2"><i data-lucide="x" class="w-3 h-3 text-red-400 flex-shrink-0"></i>Limited hours</li>
+        <li class="flex items-center gap-2"><i data-lucide="x" class="w-3 h-3 text-red-400 flex-shrink-0"></i>Manual updates</li>
+        <li class="flex items-center gap-2"><i data-lucide="x" class="w-3 h-3 text-red-400 flex-shrink-0"></i>Reactive only</li>
+        <li class="flex items-center gap-2"><i data-lucide="x" class="w-3 h-3 text-red-400 flex-shrink-0"></i>From £200/mo</li>
+       </ul>
+      </div>
+     </div><button onclick="closeDemoModal();openSignupModal();" class="w-full neon-btn py-3 rounded-full font-semibold transition-all">Start Free Trial Instead</button>
+    </div>
+   </div><!-- TOAST CONTAINER -->
+   <div id="toast-container" class="fixed top-20 right-4 z-[200] space-y-3"></div>
+  </div>
+  <script>
+// === DEFAULT CONFIG ===
+const defaultConfig = {
+  hero_title: "Your AI-Guided Wellness Companion",
+  hero_subtitle: "Meet Ava, your personal AI wellness coach. She learns your habits, adapts to your goals, and guides you through a transformative health journey — 24/7.",
+  cta_text: "Ready to Transform Your Wellness?",
+  background_color: "#0a0a1a",
+  surface_color: "#ffffff0a",
+  text_color: "#ffffff",
+  primary_action_color: "#8b5cf6",
+  secondary_action_color: "#06b6d4",
+  font_family: "Space Grotesk",
+  font_size: 16
+};
+
+// === ELEMENT SDK ===
+if (window.elementSdk) {
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => {
+      const c = { ...defaultConfig, ...config };
+      const f = c.font_family || defaultConfig.font_family;
+      const s = c.font_size || defaultConfig.font_size;
+      document.body.style.fontFamily = `${f}, sans-serif`;
+      document.body.style.fontSize = s + 'px';
+      document.body.style.backgroundColor = c.background_color;
+      document.body.style.color = c.text_color;
+      const ht = document.getElementById('hero-title');
+      if (ht) ht.innerHTML = c.hero_title.replace('AI-Guided', '<span class="gradient-text">AI-Guided</span>');
+      const hs = document.getElementById('hero-subtitle');
+      if (hs) hs.innerHTML = c.hero_subtitle;
+      const ch = document.getElementById('cta-heading');
+      if (ch) ch.innerHTML = c.cta_text.replace('Wellness', '<span class="gradient-text">Wellness</span>');
+    },
+    mapToCapabilities: (config) => ({
+      recolorables: [
+        { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+        { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+        { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+        { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+        { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+      ],
+      borderables: [],
+      fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+      fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ["hero_title", config.hero_title || defaultConfig.hero_title],
+      ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+      ["cta_text", config.cta_text || defaultConfig.cta_text]
+    ])
+  });
+}
+
+// === NAV SCROLL ===
+let lastScroll = 0;
+document.getElementById('app').addEventListener('scroll', function() {
+  const s = this.scrollTop;
+  const nav = document.getElementById('navbar');
+  if (s > 50) { nav.style.background = 'rgba(10,10,26,0.9)'; nav.style.backdropFilter = 'blur(20px)'; }
+  else { nav.style.background = 'transparent'; nav.style.backdropFilter = 'none'; }
+  lastScroll = s;
+});
+
+// === MOBILE MENU ===
+function toggleMobileMenu() { const m = document.getElementById('mobile-menu'); m.classList.toggle('hidden'); }
+function closeMobileMenu() { document.getElementById('mobile-menu').classList.add('hidden'); }
+
+// === MODALS ===
+function openSignupModal() { const m = document.getElementById('signup-modal'); m.style.display = 'flex'; m.classList.remove('hidden'); lucide.createIcons(); }
+function closeSignupModal() { const m = document.getElementById('signup-modal'); m.style.display = 'none'; }
+function openDemoModal() { const m = document.getElementById('demo-modal'); m.style.display = 'flex'; m.classList.remove('hidden'); lucide.createIcons(); }
+function closeDemoModal() { const m = document.getElementById('demo-modal'); m.style.display = 'none'; }
+document.getElementById('signup-modal').addEventListener('click', closeSignupModal);
+document.getElementById('demo-modal').addEventListener('click', closeDemoModal);
+
+// === TOAST ===
+function showToast(msg) {
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = 'toast glass-strong rounded-xl px-6 py-4 flex items-center gap-3 max-w-sm';
+  t.innerHTML = `<span class="w-6 h-6 rounded-full neon-btn flex items-center justify-center flex-shrink-0"><i data-lucide="check" class="w-3 h-3"></i></span><span class="text-sm">${msg}</span>`;
+  c.appendChild(t);
+  lucide.createIcons();
+  setTimeout(() => t.remove(), 3200);
+}
+
+// === FORMS ===
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+  e.preventDefault(); showToast('Message sent! We\'ll be in touch soon.'); this.reset();
+});
+document.getElementById('signup-form').addEventListener('submit', function(e) {
+  e.preventDefault(); closeSignupModal(); showToast('Welcome to WellnessFlow! Check your email.'); this.reset();
+});
+
+// === SCROLL ANIMATIONS ===
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// === FEATURE DETAILS TOGGLE ===
+function toggleFeatureDetail(card, feature) {
+  const detail = card.querySelector('.feature-detail');
+  const chevron = card.querySelector('.feature-chevron');
+  const isHidden = detail.classList.contains('hidden');
+  
+  // Close all other open details
+  document.querySelectorAll('.feature-detail').forEach(d => {
+    d.classList.add('hidden');
+    d.parentElement.querySelector('.feature-chevron').style.transform = 'rotate(0deg)';
+  });
+  
+  if (isHidden) {
+    detail.classList.remove('hidden');
+    chevron.style.transform = 'rotate(180deg)';
+  }
+}
+
+// === JOURNEY DETAILS TOGGLE ===
+function toggleJourneyDetail(card, stage) {
+  const detail = card.querySelector('.journey-detail');
+  const chevron = card.querySelector('.journey-chevron');
+  const isHidden = detail.classList.contains('hidden');
+  
+  // Close all other open details
+  document.querySelectorAll('.journey-detail').forEach(d => {
+    d.classList.add('hidden');
+    d.parentElement.querySelector('.journey-chevron').style.transform = 'rotate(0deg)';
+  });
+  
+  if (isHidden) {
+    detail.classList.remove('hidden');
+    chevron.style.transform = 'rotate(180deg)';
+  }
+}
+
+// === INIT ICONS ===
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ec2604353bac9aa',t:'MTc3NjE2NjIwMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
